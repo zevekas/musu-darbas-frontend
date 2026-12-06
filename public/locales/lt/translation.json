@@ -6,6 +6,7 @@
     "updateStock": "Atnaujinti kiekį",
     "newProduct": "Naujas prekės tipas",
     "room": "Kambarys {{room}}",
+    "activityPage": "Paskutinė veikla",
     "header": {
       "dashboard": "Puslapis"
     },
@@ -213,6 +214,39 @@
       "october": "Spalio",
       "november": "Lapkričio",
       "december": "Gruodžio"
+    }
+  },
+  "activity": {
+    "back": "Atgal",
+    "title": "Veikla",
+    "description": "Naujausia kambario veikla",
+    "sort": {
+      "title": "Rūšiavimas",
+      "label": "Rūšiuoti pagal",
+      "options": {
+        "NEWEST": "Pirma naujausi",
+        "OLDEST": "Pirma seniausi",
+        "USER": "Pagal naudotoją",
+        "TYPE": "Pagal tipą"
+      }
+    },
+    "list": {
+      "title": "Naujausia veikla",
+      "loading": "Kraunama...",
+      "empty": "Veiklos dar nėra."
+    },
+    "kind": {
+      "STOCK_UPDATE": "Atsargų pakeitimas",
+      "PURCHASE": "Pirkinys"
+    },
+    "item": {
+      "updated": "atnaujino",
+      "purchased": "įsigijo",
+      "total": "Iš viso",
+      "perPerson": "Vienam asmeniui"
+    },
+    "errors": {
+      "loadFailed": "Nepavyko įkelti veiklos."
     }
   }
 }

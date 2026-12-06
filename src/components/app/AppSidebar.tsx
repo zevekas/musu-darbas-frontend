@@ -16,6 +16,7 @@ import {
   LayoutDashboard,
   Settings,
   ShoppingCart,
+  Newspaper,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
@@ -43,6 +44,11 @@ export default function AppSidebar() {
     },
     // TODO: enable once the update stock page exists
     { label: t('nav.updateStock'), icon: Boxes, to: null },
+    {
+      label: t('nav.activityPage'),
+      icon: Newspaper,
+      to: '/app/activity-page',
+    },
   ] as const
 
   return (

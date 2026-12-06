@@ -6,6 +6,7 @@
     "updateStock": "Update stock",
     "newProduct": "New product type",
     "room": "Room {{room}}",
+    "activityPage": "Latest activity",
     "header": {
       "dashboard": "Dashboard"
     },
@@ -207,6 +208,39 @@
       "october": "October",
       "november": "November",
       "december": "December"
+    }
+  },
+  "activity": {
+    "back": "Back",
+    "title": "Activity",
+    "description": "Latest room activity",
+    "sort": {
+      "title": "Sorting",
+      "label": "Sort by",
+      "options": {
+        "NEWEST": "Newest first",
+        "OLDEST": "Oldest first",
+        "USER": "By user",
+        "TYPE": "By type"
+      }
+    },
+    "list": {
+      "title": "Recent activity",
+      "loading": "Loading...",
+      "empty": "No activity yet."
+    },
+    "kind": {
+      "STOCK_UPDATE": "Stock update",
+      "PURCHASE": "Purchase"
+    },
+    "item": {
+      "updated": "updated",
+      "purchased": "made a purchase",
+      "total": "Total",
+      "perPerson": "Per person"
+    },
+    "errors": {
+      "loadFailed": "Failed to load activity."
     }
   }
 }
