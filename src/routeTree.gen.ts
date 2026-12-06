@@ -17,6 +17,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AppIndexRouteImport } from './routes/app/index'
 import { Route as AppAddPurchaseRouteImport } from './routes/app/add-purchase'
 import { Route as AppCreateProductRouteImport } from './routes/app/create-product'
+import { Route as AppUpdateStockRouteImport } from './routes/app/update-stock'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,11 @@ const AppCreateProductRoute = AppCreateProductRouteImport.update({
   path: '/create-product',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppUpdateStockRoute = AppUpdateStockRouteImport.update({
+  id: '/update-stock',
+  path: '/update-stock',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -67,6 +73,7 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/app/add-purchase': typeof AppAddPurchaseRoute
   '/app/create-product': typeof AppCreateProductRoute
+  '/app/update-stock': typeof AppUpdateStockRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRoutesByTo {
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/app/add-purchase': typeof AppAddPurchaseRoute
   '/app/create-product': typeof AppCreateProductRoute
+  '/app/update-stock': typeof AppUpdateStockRoute
   '/app': typeof AppIndexRoute
 }
 export interface FileRoutesById {
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/app/add-purchase': typeof AppAddPurchaseRoute
   '/app/create-product': typeof AppCreateProductRoute
+  '/app/update-stock': typeof AppUpdateStockRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/app/add-purchase'
     | '/app/create-product'
+    | '/app/update-stock'
     | '/app/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/app/add-purchase'
     | '/app/create-product'
+    | '/app/update-stock'
     | '/app'
   id:
     | '__root__'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/app/add-purchase'
     | '/app/create-product'
+    | '/app/update-stock'
     | '/app/'
   fileRoutesById: FileRoutesById
 }
@@ -187,18 +199,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCreateProductRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/app/update-stock': {
+      id: '/app/update-stock'
+      path: '/update-stock'
+      fullPath: '/app/update-stock'
+      preLoaderRoute: typeof AppUpdateStockRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
   }
 }
 
 interface AppRouteRouteChildren {
   AppAddPurchaseRoute: typeof AppAddPurchaseRoute
   AppCreateProductRoute: typeof AppCreateProductRoute
+  AppUpdateStockRoute: typeof AppUpdateStockRoute
   AppIndexRoute: typeof AppIndexRoute
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppAddPurchaseRoute: AppAddPurchaseRoute,
   AppCreateProductRoute: AppCreateProductRoute,
+  AppUpdateStockRoute: AppUpdateStockRoute,
   AppIndexRoute: AppIndexRoute,
 }
 

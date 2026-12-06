@@ -41,8 +41,7 @@ export default function AppSidebar() {
       icon: PackagePlus,
       to: '/app/create-product',
     },
-    // TODO: enable once the update stock page exists
-    { label: t('nav.updateStock'), icon: Boxes, to: null },
+    { label: t('nav.updateStock'), icon: Boxes, to: '/app/update-stock' },
   ] as const
 
   return (
@@ -62,26 +61,19 @@ export default function AppSidebar() {
           <SidebarMenu>
             {mainNav.map((item) => (
               <SidebarMenuItem key={item.label}>
-                {item.to ? (
-                  <SidebarMenuButton
-                    asChild
-                    isActive={!!matchRoute({ to: item.to })}
+                <SidebarMenuButton
+                  asChild
+                  isActive={!!matchRoute({ to: item.to })}
+                >
+                  <Link
+                    to={item.to}
+                    activeOptions={{ exact: true }}
+                    onClick={closeOnMobile}
                   >
-                    <Link
-                      to={item.to}
-                      activeOptions={{ exact: true }}
-                      onClick={closeOnMobile}
-                    >
-                      <item.icon />
-                      <span>{item.label}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                ) : (
-                  <SidebarMenuButton disabled>
                     <item.icon />
                     <span>{item.label}</span>
-                  </SidebarMenuButton>
-                )}
+                  </Link>
+                </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
