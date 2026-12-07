@@ -122,7 +122,11 @@
       "optional": "Nuotrauka (neprivaloma)",
       "upload": "Įkelkite prekės nuotrauką",
       "alt": "Prekės nuotrauka",
-      "remove": "Pašalinti nuotrauką"
+      "remove": "Pašalinti nuotrauką",
+      "errors": {
+        "type": "Leidžiami tik JPG, PNG arba WEBP paveikslėliai",
+        "size": "Paveikslėlis turi būti ne didesnis nei 5 MB"
+      }
     },
     "room": {
       "addToRoom": "Pridėti prekę į kambarį",

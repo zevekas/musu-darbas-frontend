@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ROOM_PRODUCTS_KEY } from './use-room-products'
 import { mockProducts } from './mock-data-TEMP'
+import { uploadImage } from './use-upload-image'
 
 export const PRODUCTS_KEY = 'products' as const
 
@@ -49,15 +50,7 @@ export function useCreateProduct() {
 
   return useMutation({
     mutationFn: async (input: CreateProductInput): Promise<Product> => {
-      let imageUrl: string | null = null
-
-      if (input.image) {
-        // TODO backend:
-        //   const body = new FormData()
-        //   body.append('file', input.image)
-        //   imageUrl = (await api.post('/app/files', { body }).json<{ url: string }>()).url
-        imageUrl = `mock://uploads/${input.image.name}`
-      }
+      const imageUrl = input.image ? await uploadImage(input.image) : null
 
       const request: CreateProductRequest = {
         name: input.name,

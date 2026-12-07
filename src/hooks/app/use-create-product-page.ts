@@ -4,6 +4,8 @@ import type {
   ProductType,
 } from '../use-products'
 import { useState } from 'react'
+import { validateImage } from '../use-upload-image'
+import type { ImageValidationError } from '../use-upload-image'
 
 export function useCreateProductPage() {
   const [name, setName] = useState('')
@@ -11,7 +13,10 @@ export function useCreateProductPage() {
   const [addToRoom, setAddToRoom] = useState(false)
   const [quantity, setQuantity] = useState('1')
   const [status, setStatus] = useState<ProductStatus>('FULL')
-  const [image, setImage] = useState<File | null>(null)
+  const [image, setImageState] = useState<File | null>(null)
+  const [imageError, setImageError] = useState<ImageValidationError | null>(
+    null,
+  )
 
   const quantityValid =
     Number(quantity) >= 1 && Number.isInteger(Number(quantity))
@@ -35,7 +40,19 @@ export function useCreateProductPage() {
     setAddToRoom(false)
     setQuantity('1')
     setStatus('FULL')
-    setImage(null)
+    setImageState(null)
+    setImageError(null)
+  }
+
+  function setImage(file: File | null) {
+    if (!file) {
+      setImageState(null)
+      setImageError(null)
+      return
+    }
+    const error = validateImage(file)
+    setImageError(error)
+    setImageState(error ? null : file) // don't keep an invalid file
   }
 
   return {
@@ -52,6 +69,7 @@ export function useCreateProductPage() {
     image,
     setImage,
     isValid,
+    imageError,
     toRequest,
     reset,
   }
