@@ -122,7 +122,11 @@
       "optional": "Photo (optional)",
       "upload": "Upload a product photo",
       "alt": "Product photo",
-      "remove": "Remove photo"
+      "remove": "Remove photo",
+      "errors": {
+        "type": "Only JPG, PNG or WEBP images are allowed",
+        "size": "Image must be 5 MB or smaller"
+      }
     },
     "room": {
       "addToRoom": "Add item to room",
