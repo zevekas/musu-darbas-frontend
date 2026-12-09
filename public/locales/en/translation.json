@@ -188,7 +188,7 @@
     },
     "activity": {
       "title": "Room updates",
-      "viewAll": "All activity",
+      "viewAll": "Recent activity",
       "empty": "No updates yet.",
       "stockUpdated": "{{user}} updated {{product}}: {{from}} → {{to}}",
       "purchase": "{{user}} bought {{description}}",
