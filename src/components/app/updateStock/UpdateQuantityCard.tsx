@@ -22,6 +22,7 @@ type UpdateQuantityCardProps = {
   productsLoading: boolean
   productsError: boolean
   form: ReturnType<typeof useUpdateStockPage>
+  onSelectProduct: (id: string) => void
 }
 
 const STATUS_STYLE: Record<
@@ -55,6 +56,7 @@ export function UpdateQuantityCard({
   productsLoading,
   productsError,
   form,
+  onSelectProduct,
 }: UpdateQuantityCardProps) {
   const { t, i18n } = useTranslation()
   const product = form.selectedProduct
@@ -77,7 +79,7 @@ export function UpdateQuantityCard({
 
           <Select
             value={form.productId}
-            onValueChange={form.selectProduct}
+            onValueChange={onSelectProduct}
             disabled={productsLoading || productsError}
           >
             <SelectTrigger

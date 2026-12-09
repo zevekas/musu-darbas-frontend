@@ -184,6 +184,7 @@
       "loadProducts": "Could not load products. Refresh the page.",
       "noProducts": "There are no products.",
       "invalidQuantity": "Enter a valid non-negative integer.",
+      "invalidDelta": "Enter a valid integer. The resulting quantity cannot be negative.",
       "saveFailed": "Could not update the quantity. Please try again."
     },
     "saved": "Product quantity updated successfully."

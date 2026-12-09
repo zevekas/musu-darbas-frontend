@@ -135,7 +135,9 @@ export function QuantityInput({
 
         {!isQuantityValid && (
           <p className="text-sm text-destructive" role="alert">
-            {t('updateStock.errors.invalidQuantity')}
+            {mode === 'absolute'
+              ? t('updateStock.errors.invalidQuantity')
+              : t('updateStock.errors.invalidDelta')}
           </p>
         )}
       </div>

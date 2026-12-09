@@ -31,7 +31,7 @@ function UpdateStock() {
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
 
-    if (!form.isValid || isPending) return
+    if (!form.isValid || !form.hasChanges || isPending) return
 
     updateAmount.reset()
     updateStatus.reset()
@@ -49,6 +49,12 @@ function UpdateStock() {
 
   function handleCancel() {
     form.reset()
+    updateAmount.reset()
+    updateStatus.reset()
+  }
+
+  function handleSelectProduct(id: string) {
+    form.selectProduct(id)
     updateAmount.reset()
     updateStatus.reset()
   }
@@ -77,6 +83,7 @@ function UpdateStock() {
             productsLoading={products.isPending}
             productsError={products.isError}
             form={form}
+            onSelectProduct={handleSelectProduct}
           />
         </fieldset>
 
@@ -107,7 +114,10 @@ function UpdateStock() {
               {t('updateStock.button.cancel')}
             </Button>
 
-            <Button type="submit" disabled={!form.isValid || isPending}>
+            <Button
+              type="submit"
+              disabled={!form.isValid || !form.hasChanges || isPending}
+            >
               <Check className="size-4" />
 
               {isPending

@@ -39,6 +39,10 @@ export function useUpdateStockPage(products: RoomProduct[] = []) {
     !!selectedProduct &&
     (isStatusProduct || (isQuantityProduct && isQuantityValid))
 
+  const hasChanges = isQuantityProduct
+    ? newAmount !== currentAmount
+    : isStatusProduct && status !== currentStatus
+
   const newStatus: ProductStatus | undefined = !isValid
     ? undefined
     : isStatusProduct
@@ -122,6 +126,7 @@ export function useUpdateStockPage(products: RoomProduct[] = []) {
     newStatus,
     isQuantityValid,
     isValid,
+    hasChanges,
     toAmountRequest,
     toStatusRequest,
     reset,
