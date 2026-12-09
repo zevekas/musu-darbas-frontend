@@ -151,6 +151,48 @@
       "createFailed": "Nepavyko sukurti prekės tipo. Bandykite dar kartą."
     }
   },
+  "updateStock": {
+    "back": "Grįžti į apžvalgą",
+    "form": {
+      "title": "Kiek liko?",
+      "stockOnly": "Tik atsargos",
+      "product": "Prekė",
+      "productPlaceholder": "Pasirinkite prekę",
+      "currentQuantity": "Dabartinis kiekis",
+      "currentStatus": "Dabartinė būsena",
+      "absoluteMode": "Naujas kiekis",
+      "deltaMode": "Pokytis + / −",
+      "remaining": "Liko",
+      "change": "Kiekio pokytis",
+      "unit": "vnt.",
+      "absoluteHint": "Įveskite bendrą likusį kiekį.",
+      "deltaHint": "Įveskite, kiek vienetų pridėta arba sunaudota.",
+      "decrease": "Sumažinti kiekį",
+      "increase": "Padidinti kiekį",
+      "reason": "Priežastis (neprivaloma)",
+      "reasonPlaceholder": "Įveskite kiekio pakeitimo priežastį"
+    },
+    "preview": {
+      "title": "Pakeitimo santrauka",
+      "current": "Dabar",
+      "newQuantity": "Naujas kiekis",
+      "newStatus": "Nauja būsena",
+      "selectProduct": "Pasirinkite prekę, kad matytumėte pakeitimo santrauką."
+    },
+    "button": {
+      "cancel": "Atšaukti",
+      "save": "Atnaujinti kiekį",
+      "saving": "Atnaujinama..."
+    },
+    "errors": {
+      "loadProducts": "Nepavyko įkelti prekių. Atnaujinkite puslapį.",
+      "noProducts": "Nėra prekių.",
+      "invalidQuantity": "Įveskite tinkamą neneigiamą sveikąjį skaičių.",
+      "invalidDelta": "Įveskite tinkamą sveikąjį skaičių. Galutinis kiekis negali būti neigiamas.",
+      "saveFailed": "Nepavyko atnaujinti kiekio. Bandykite dar kartą."
+    },
+    "saved": "Prekės kiekis sėkmingai atnaujintas."
+  },
   "dashboard": {
     "title": "Kambario apžvalga",
     "status": {

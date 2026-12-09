@@ -151,6 +151,48 @@
       "createFailed": "Couldn’t create the product type. Please try again."
     }
   },
+  "updateStock": {
+    "back": "Back to dashboard",
+    "form": {
+      "title": "How much is left?",
+      "stockOnly": "Stock only",
+      "product": "Product",
+      "productPlaceholder": "Select product",
+      "currentQuantity": "Current quantity",
+      "currentStatus": "Current status",
+      "absoluteMode": "New quantity",
+      "deltaMode": "Change + / −",
+      "remaining": "Remaining",
+      "change": "Quantity change",
+      "unit": "pcs.",
+      "absoluteHint": "Enter the total remaining quantity.",
+      "deltaHint": "Enter how many units were added or used.",
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity",
+      "reason": "Reason (optional)",
+      "reasonPlaceholder": "Enter the reason for the quantity change"
+    },
+    "preview": {
+      "title": "Change summary",
+      "current": "Current",
+      "newQuantity": "New quantity",
+      "newStatus": "New status",
+      "selectProduct": "Select a product to see the change summary."
+    },
+    "button": {
+      "cancel": "Cancel",
+      "save": "Update stock",
+      "saving": "Updating..."
+    },
+    "errors": {
+      "loadProducts": "Could not load products. Refresh the page.",
+      "noProducts": "There are no products.",
+      "invalidQuantity": "Enter a valid non-negative integer.",
+      "invalidDelta": "Enter a valid integer. The resulting quantity cannot be negative.",
+      "saveFailed": "Could not update the quantity. Please try again."
+    },
+    "saved": "Product quantity updated successfully."
+  },
   "dashboard": {
     "title": "Room overview",
     "status": {
