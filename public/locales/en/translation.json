@@ -6,7 +6,7 @@
     "updateStock": "Update stock",
     "newProduct": "New product type",
     "room": "Room {{room}}",
-    "activityPage": "Latest activity",
+    "activityPage": "Recent activity",
     "header": {
       "dashboard": "Dashboard"
     },
@@ -212,7 +212,7 @@
   },
   "activity": {
     "back": "Back",
-    "title": "Activity",
+    "title": "Recent activity",
     "description": "Latest room activity",
     "sort": {
       "title": "Sorting",
