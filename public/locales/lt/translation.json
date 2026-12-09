@@ -194,7 +194,7 @@
     },
     "activity": {
       "title": "Kambario naujienos",
-      "viewAll": "Visa veikla",
+      "viewAll": "Paskutinė veikla",
       "empty": "Naujienų kol kas nėra.",
       "stockUpdated": "{{user}} atnaujino {{product}}: {{from}} → {{to}}",
       "purchase": "{{user}} nupirko {{description}}",
@@ -218,7 +218,7 @@
   },
   "activity": {
     "back": "Atgal",
-    "title": "Veikla",
+    "title": "Paskutinė veikla",
     "description": "Naujausia kambario veikla",
     "sort": {
       "title": "Rūšiavimas",
@@ -231,7 +231,7 @@
       }
     },
     "list": {
-      "title": "Naujausia veikla",
+      "title": "Paskutinė veikla",
       "loading": "Kraunama...",
       "empty": "Veiklos dar nėra."
     },
