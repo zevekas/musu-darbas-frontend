@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, Package, ShoppingCart } from 'lucide-react'
+import { formatCurrency } from '#/lib/format'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { ActivityItem } from '#/hooks/use-room-activity'
 import type { ProductStatus } from '#/hooks/use-products'
@@ -22,18 +23,11 @@ export function FeedCard({ items, isPending }: FeedCardProps) {
     })
   }
 
-  function formatMoney(value: number) {
-    return new Intl.NumberFormat(i18n.language, {
-      style: 'currency',
-      currency: 'EUR',
-    }).format(value)
-  }
-
   function formatStockValue(value: number | ProductStatus) {
-    return typeof value === 'number'
-      ? String(value)
-      : t(`createProduct.statusOptions.${value}`)
-  }
+  return typeof value === 'number'
+    ? String(value)
+    : t(`dashboard.status.${value}`)
+}
 
   return (
     <Card className="bg-transparent py-0 ring-0 sm:bg-card sm:py-(--card-spacing) sm:ring-1">
@@ -72,7 +66,9 @@ export function FeedCard({ items, isPending }: FeedCardProps) {
                   <p className="flex flex-wrap items-center gap-1 text-xs">
                     <strong>{item.username}</strong>
                     <span>{t('activity.item.updated')}</span>
+                    <span>
                     <strong>{item.productName}</strong>:
+                    </span>
                     <span className="text-muted-foreground">
                       {formatStockValue(item.from)}
                     </span>
@@ -86,9 +82,9 @@ export function FeedCard({ items, isPending }: FeedCardProps) {
                       {t('activity.item.purchased')}: {item.description}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {t('activity.item.total')}: {formatMoney(item.total)} ·{' '}
+                      {t('activity.item.total')}: {formatCurrency(item.total)} ·{' '}
                       {t('activity.item.perPerson')}:{' '}
-                      {formatMoney(item.perPerson)}
+                      {formatCurrency(item.perPerson)}
                     </p>
                   </>
                 )}
