@@ -35,6 +35,15 @@ export const mockRoomActivityList: ActivityItem[] = [
     to: 0,
     createdAt: minutesAgo(240),
   },
+  {
+    id: 'a4',
+    kind: 'STOCK_UPDATE',
+    username: 'Kipras',
+    productName: 'Pienas',
+    from: 0,
+    to: 1,
+    createdAt: minutesAgo(10),
+  },
 ]
 
 export const mockProducts: Product[] = [

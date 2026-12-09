@@ -67,7 +67,7 @@ export function FeedCard({ items, isPending }: FeedCardProps) {
                     <strong>{item.username}</strong>
                     <span>{t('activity.item.updated')}</span>
                     <span>
-                    <strong>{item.productName}</strong>:
+                      <strong>{item.productName}</strong>:
                     </span>
                     <span className="text-muted-foreground">
                       {formatStockValue(item.from)}
@@ -82,9 +82,10 @@ export function FeedCard({ items, isPending }: FeedCardProps) {
                       {t('activity.item.purchased')}: {item.description}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {t('activity.item.total')}: {formatCurrency(item.total)} ·{' '}
+                      {t('activity.item.total')}:{' '}
+                      {formatCurrency(item.total, i18n.language)} ·{' '}
                       {t('activity.item.perPerson')}:{' '}
-                      {formatCurrency(item.perPerson)}
+                      {formatCurrency(item.perPerson, i18n.language)}
                     </p>
                   </>
                 )}
