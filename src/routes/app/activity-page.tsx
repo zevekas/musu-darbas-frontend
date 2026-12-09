@@ -36,7 +36,7 @@ function Activity() {
     <div className="space-y-6">
       <div className="space-y-2">
         <Link
-          to="/app/add-purchase"
+          to="/app"
           className="inline-flex items-center gap-2 text-[13px] leading-none font-medium text-muted-foreground hover:text-foreground uppercase"
         >
           <ArrowLeft className="size-3.5 shrink-0" />
