@@ -73,37 +73,44 @@ export function MembersCard({
           )}
 
           <ul className="mt-4 space-y-4">
-            {members.map((m) => (
-              <li key={m.userId} className="flex items-center gap-3">
-                <span
-                  aria-hidden
-                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-medium"
-                >
-                  {m.username.charAt(0).toUpperCase()}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{m.username}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {m.isCurrentUser
-                      ? t('dashboard.members.youRoom', { room: m.roomNumber })
-                      : t('nav.room', { room: m.roomNumber })}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p
-                    className={cn(
-                      'text-sm font-semibold tabular-nums',
-                      tone(m.balance),
-                    )}
-                  >
-                    {formatSigned(m.balance, i18n.language)}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {caption(m.balance)}
-                  </p>
-                </div>
-              </li>
-            ))}
+            {members.map(
+              (m) =>
+                m !== me && (
+                  <li key={m.userId} className="flex items-center gap-3">
+                    <span
+                      aria-hidden
+                      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-medium"
+                    >
+                      {m.username.charAt(0).toUpperCase()}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium">
+                        {m.username}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {m.isCurrentUser
+                          ? t('dashboard.members.youRoom', {
+                              room: m.roomNumber,
+                            })
+                          : t('nav.room', { room: m.roomNumber })}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p
+                        className={cn(
+                          'text-sm font-semibold tabular-nums',
+                          tone(m.balance),
+                        )}
+                      >
+                        {formatSigned(m.balance, i18n.language)}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {caption(m.balance)}
+                      </p>
+                    </div>
+                  </li>
+                ),
+            )}
           </ul>
 
           <Separator className="my-5" />

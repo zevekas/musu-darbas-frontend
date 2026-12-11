@@ -3,26 +3,10 @@ import { Package } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { formatRelativeTime } from '#/lib/format'
-import type { ProductStatus } from '#/hooks/use-products'
+import { getStockLevel } from '#/hooks/use-room-products'
 import type { RoomProduct } from '#/hooks/use-room-products'
-
-const STATUS_STYLE: Record<
-  ProductStatus,
-  { badge: string; fill: string; segments: number }
-> = {
-  FULL: {
-    badge: 'bg-emerald-50 text-emerald-700',
-    fill: 'bg-emerald-500',
-    segments: 4,
-  },
-  HALF: { badge: 'bg-sky-50 text-sky-700', fill: 'bg-sky-500', segments: 2 },
-  QUARTER: {
-    badge: 'bg-amber-50 text-amber-700',
-    fill: 'bg-amber-500',
-    segments: 1,
-  },
-  EMPTY: { badge: 'bg-red-50 text-red-700', fill: 'bg-red-500', segments: 0 },
-}
+import { LEVEL_BADGE } from '#/lib/stock-styles'
+import { StatusBar } from '#/components/app/StatusBar'
 
 const TINTS = [
   'bg-indigo-50',
@@ -45,8 +29,8 @@ type ProductCardProps = {
  */
 export function ProductCard({ product, onUpdate }: ProductCardProps) {
   const { t, i18n } = useTranslation()
-  const style = STATUS_STYLE[product.status]
-  const statusLabel = t(`dashboard.status.${product.status}`)
+  const level = getStockLevel(product)
+  const statusLabel = t(`dashboard.stock.stockLevel.${level}`)
   const updatedLabel = t('dashboard.stock.updated', {
     time: formatRelativeTime(product.updatedAt, i18n.language),
   })
@@ -57,28 +41,19 @@ export function ProductCard({ product, onUpdate }: ProductCardProps) {
         {product.amount ?? 0}
       </span>
     ) : (
-      <div
-        role="img"
-        aria-label={statusLabel}
-        className="flex w-16 gap-1 sm:w-auto sm:max-w-24 sm:min-w-0 sm:flex-1 sm:pb-1.5"
-      >
-        {[0, 1, 2, 3].map((i) => (
-          <span
-            key={i}
-            className={cn(
-              'h-1.5 flex-1 rounded-full sm:h-2',
-              i < style.segments ? style.fill : 'bg-muted',
-            )}
-          />
-        ))}
-      </div>
+      <StatusBar
+        status={product.status}
+        label={statusLabel}
+        className="w-16 sm:w-auto sm:max-w-24 sm:min-w-0 sm:flex-1 sm:pb-1.5"
+        segmentClassName="h-1.5 flex-1 sm:h-2"
+      />
     )
 
   const statusBadge = (
     <span
       className={cn(
         'shrink-0 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap sm:px-2.5 sm:py-1',
-        style.badge,
+        LEVEL_BADGE[level],
       )}
     >
       {statusLabel}
