@@ -77,7 +77,8 @@
       "add": "Pridėti prekę",
       "total": "Bendra suma",
       "missingProduct": "Prekės nėra sąraše?",
-      "createProduct": "Sukurkite naują prekės tipą"
+      "createProduct": "Sukurkite naują prekės tipą",
+      "setsToFull": "Bus pažymėta kaip pilna"
     },
     "details": {
       "title": "Papildoma informacija",
@@ -218,7 +219,12 @@
       "updated": "Atnaujinta {{time}}",
       "update": "Atnaujinti",
       "noResults": "Pagal paiešką prekių nerasta.",
-      "empty": "Šiame kambaryje dar nėra atsargų."
+      "empty": "Šiame kambaryje dar nėra atsargų.",
+      "stockLevel": {
+        "IN_STOCK": "Yra",
+        "LOW": "Mažai likę",
+        "OUT": "Nėra"
+      }
     },
     "members": {
       "title": "Nariai",
