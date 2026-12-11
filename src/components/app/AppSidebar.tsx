@@ -36,12 +36,12 @@ export default function AppSidebar() {
       icon: ShoppingCart,
       to: '/app/add-purchase',
     },
+    { label: t('nav.updateStock'), icon: Boxes, to: '/app/update-stock' },
     {
       label: t('nav.newProduct'),
       icon: PackagePlus,
       to: '/app/create-product',
     },
-    { label: t('nav.updateStock'), icon: Boxes, to: '/app/update-stock' },
     {
       label: t('nav.activityPage'),
       icon: Newspaper,

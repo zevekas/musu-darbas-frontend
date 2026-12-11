@@ -1,6 +1,7 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
+import { useEffect } from 'react'
 import type { FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { UpdateQuantityCard } from '#/components/app/updateStock/UpdateQuantityCard'
@@ -12,7 +13,16 @@ import {
   useUpdateRoomStatus,
 } from '#/hooks/use-room-products'
 
+type UpdateStockSearch = {
+  /** Room product to pick on open, e.g. from the dashboard's "Atnaujinti" link */
+  product?: string
+}
+
 export const Route = createFileRoute('/app/update-stock')({
+  // TanStack parses "123" into a number, ids are compared as strings
+  validateSearch: (search: Record<string, unknown>): UpdateStockSearch => ({
+    product: search.product != null ? String(search.product) : undefined,
+  }),
   component: UpdateStock,
 })
 
@@ -20,6 +30,8 @@ function UpdateStock() {
   const { t } = useTranslation()
   const products = useRoomProducts()
   const form = useUpdateStockPage(products.data)
+  const { product: preselectId } = Route.useSearch()
+  const navigate = useNavigate()
 
   const updateAmount = useUpdateRoomAmount()
   const updateStatus = useUpdateRoomStatus()
@@ -27,6 +39,18 @@ function UpdateStock() {
   const isPending = updateAmount.isPending || updateStatus.isPending
   const isError = updateAmount.isError || updateStatus.isError
   const isSuccess = updateAmount.isSuccess || updateStatus.isSuccess
+
+  // Pick the product from the URL once the list is loaded, then drop the param
+  // so a later reset or a different pick isn't overridden by it
+  useEffect(() => {
+    if (!preselectId || !products.data) return
+
+    if (products.data.some((p) => p.id === preselectId)) {
+      form.selectProduct(preselectId)
+    }
+    void navigate({ to: '/app/update-stock', search: {}, replace: true })
+    // Deps leave out form on purpose: it is a new object every render
+  }, [preselectId, products.data])
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -54,6 +78,11 @@ function UpdateStock() {
   }
 
   function handleSelectProduct(id: string) {
+    // Radix Select fires onValueChange("") from its hidden native <select> when
+    // the value is set from code (here: the ?product= preselect). No item has an
+    // empty value, so "" is never a real pick
+    if (!id) return
+
     form.selectProduct(id)
     updateAmount.reset()
     updateStatus.reset()
