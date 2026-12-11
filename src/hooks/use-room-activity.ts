@@ -24,13 +24,19 @@ export type ActivityItem =
       createdAt: string
     }
 
+type UseRoomActivityOptions = {
+  limit?: number
+}
+
 // TODO: add backend integration
-export function useRoomActivity() {
+export function useRoomActivity({ limit }: UseRoomActivityOptions = {}) {
   return useQuery({
-    queryKey: [ROOM_ACTIVITY_KEY],
+    queryKey: [ROOM_ACTIVITY_KEY, { limit }],
     queryFn: async (): Promise<ActivityItem[]> => {
-      // TODO backend: return api.get('/app/room/activity?limit=3').json<ActivityItem[]>()
-      return [...mockRoomActivityList]
+      // TODO backend:
+      // return api.get('/app/room/activity', { searchParams: limit ? { limit } : {} }).json<ActivityItem[]>()
+      const items = [...mockRoomActivityList]
+      return limit ? items.slice(0, limit) : items
     },
   })
 }

@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { RefreshCw, ShoppingBag } from 'lucide-react'
+import { ArrowRight, RefreshCw, ShoppingBag } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatCurrency, formatRelativeTime } from '#/lib/format'
+import { Link } from '@tanstack/react-router'
 import type { ActivityItem } from '#/hooks/use-room-activity'
 import type { ProductStatus } from '#/hooks/use-products'
 
@@ -28,6 +29,13 @@ export function ActivityFeed({
         <h2 id="activity-title" className="text-lg font-semibold">
           {t('dashboard.activity.title')}
         </h2>
+        <Link
+          to="/app/activity-page"
+          className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
+        >
+          {t('dashboard.activity.viewAll')}
+          <ArrowRight className="size-3.5" aria-hidden />
+        </Link>
       </div>
 
       <Card className="mt-4 gap-0 divide-y p-0">

@@ -16,6 +16,7 @@ import {
   LayoutDashboard,
   Settings,
   ShoppingCart,
+  Newspaper,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
@@ -42,6 +43,11 @@ export default function AppSidebar() {
       to: '/app/create-product',
     },
     { label: t('nav.updateStock'), icon: Boxes, to: '/app/update-stock' },
+    {
+      label: t('nav.activityPage'),
+      icon: Newspaper,
+      to: '/app/activity-page',
+    },
   ] as const
 
   return (

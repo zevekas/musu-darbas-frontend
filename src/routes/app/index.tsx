@@ -20,7 +20,7 @@ function Dashboard() {
   const { t } = useTranslation()
 
   const products = useRoomProducts()
-  const activity = useRoomActivity()
+  const activity = useRoomActivity({ limit: 3 })
   const balances = useRoomBalances()
   const expenses = useRoomExpenses()
 

@@ -11,6 +11,15 @@ export const mockRoomActivityList: ActivityItem[] = [
   {
     id: 'a1',
     kind: 'STOCK_UPDATE',
+    username: 'Kipras',
+    productName: 'Pienas',
+    from: 0,
+    to: 1,
+    createdAt: minutesAgo(10),
+  },
+  {
+    id: 'a2',
+    kind: 'STOCK_UPDATE',
     username: 'Vilius',
     productName: 'Kiaušiniai',
     from: 6,
@@ -18,7 +27,7 @@ export const mockRoomActivityList: ActivityItem[] = [
     createdAt: minutesAgo(25),
   },
   {
-    id: 'a2',
+    id: 'a3',
     kind: 'PURCHASE',
     username: 'Vykintas',
     description: '12 tualetinio popieriaus rulonų',
@@ -27,7 +36,7 @@ export const mockRoomActivityList: ActivityItem[] = [
     createdAt: minutesAgo(180),
   },
   {
-    id: 'a3',
+    id: 'a4',
     kind: 'STOCK_UPDATE',
     username: 'Kipras',
     productName: 'Pienas',

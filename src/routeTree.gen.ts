@@ -15,6 +15,7 @@ import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AppIndexRouteImport } from './routes/app/index'
+import { Route as AppActivityPageRouteImport } from './routes/app/activity-page'
 import { Route as AppAddPurchaseRouteImport } from './routes/app/add-purchase'
 import { Route as AppCreateProductRouteImport } from './routes/app/create-product'
 import { Route as AppUpdateStockRouteImport } from './routes/app/update-stock'
@@ -49,6 +50,11 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppActivityPageRoute = AppActivityPageRouteImport.update({
+  id: '/activity-page',
+  path: '/activity-page',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppAddPurchaseRoute = AppAddPurchaseRouteImport.update({
   id: '/add-purchase',
   path: '/add-purchase',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/app/activity-page': typeof AppActivityPageRoute
   '/app/add-purchase': typeof AppAddPurchaseRoute
   '/app/create-product': typeof AppCreateProductRoute
   '/app/update-stock': typeof AppUpdateStockRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/app/activity-page': typeof AppActivityPageRoute
   '/app/add-purchase': typeof AppAddPurchaseRoute
   '/app/create-product': typeof AppCreateProductRoute
   '/app/update-stock': typeof AppUpdateStockRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/app/activity-page': typeof AppActivityPageRoute
   '/app/add-purchase': typeof AppAddPurchaseRoute
   '/app/create-product': typeof AppCreateProductRoute
   '/app/update-stock': typeof AppUpdateStockRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/signin'
     | '/signup'
+    | '/app/activity-page'
     | '/app/add-purchase'
     | '/app/create-product'
     | '/app/update-stock'
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/signin'
     | '/signup'
+    | '/app/activity-page'
     | '/app/add-purchase'
     | '/app/create-product'
     | '/app/update-stock'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/signin'
     | '/signup'
+    | '/app/activity-page'
     | '/app/add-purchase'
     | '/app/create-product'
     | '/app/update-stock'
@@ -185,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/app/activity-page': {
+      id: '/app/activity-page'
+      path: '/activity-page'
+      fullPath: '/app/activity-page'
+      preLoaderRoute: typeof AppActivityPageRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/app/add-purchase': {
       id: '/app/add-purchase'
       path: '/add-purchase'
@@ -210,6 +229,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteRouteChildren {
+  AppActivityPageRoute: typeof AppActivityPageRoute
   AppAddPurchaseRoute: typeof AppAddPurchaseRoute
   AppCreateProductRoute: typeof AppCreateProductRoute
   AppUpdateStockRoute: typeof AppUpdateStockRoute
@@ -217,6 +237,7 @@ interface AppRouteRouteChildren {
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppActivityPageRoute: AppActivityPageRoute,
   AppAddPurchaseRoute: AppAddPurchaseRoute,
   AppCreateProductRoute: AppCreateProductRoute,
   AppUpdateStockRoute: AppUpdateStockRoute,
