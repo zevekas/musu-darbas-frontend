@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, ChevronUp, UserPlus } from 'lucide-react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 import {
   SidebarGroup,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuSkeleton,
 } from '@/components/ui/sidebar'
-import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useRoomMembers } from '#/hooks/use-room-members'
 import { useUser } from '@clerk/react'
@@ -40,13 +39,11 @@ export function SidebarMembers() {
   return (
     <SidebarGroup>
       <div className="border border-sidebar-border bg-background">
-        {/* Header */}
         <div className="flex h-9 items-center justify-between px-3 text-xs uppercase tracking-wide text-muted-foreground">
           <span>{t('nav.sidebar.members.title')}</span>
           {members && <span className="tabular-nums">{members.length}</span>}
         </div>
 
-        {/* List */}
         <SidebarMenu id={LIST_ID} className="px-1 pb-1">
           {isPending &&
             Array.from({ length: 3 }, (_, i) => (
@@ -106,20 +103,6 @@ export function SidebarMembers() {
             </SidebarMenuItem>
           )}
         </SidebarMenu>
-
-        {/* Footer */}
-        <div className="border-t border-sidebar-border p-2">
-          <Button
-            variant="outline"
-            size="sm"
-            className="w-full"
-            // Wired up in the invite commit
-            disabled
-          >
-            <UserPlus aria-hidden />
-            {t('nav.sidebar.members.invite')}
-          </Button>
-        </div>
       </div>
     </SidebarGroup>
   )
