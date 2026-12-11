@@ -24,10 +24,10 @@ export function FeedCard({ items, isPending }: FeedCardProps) {
   }
 
   function formatStockValue(value: number | ProductStatus) {
-  return typeof value === 'number'
-    ? String(value)
-    : t(`dashboard.status.${value}`)
-}
+    return typeof value === 'number'
+      ? String(value)
+      : t(`dashboard.status.${value}`)
+  }
 
   return (
     <Card className="bg-transparent py-0 ring-0 sm:bg-card sm:py-(--card-spacing) sm:ring-1">

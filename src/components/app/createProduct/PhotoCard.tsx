@@ -3,14 +3,17 @@ import { useTranslation } from 'react-i18next'
 import { ImagePlus, X } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { ACCEPTED_IMAGE_TYPES } from '@/hooks/use-upload-image'
+import type { ImageValidationError } from '@/hooks/use-upload-image'
 
 type PhotoCardProps = {
   image: File | null
+  error: ImageValidationError | null
   onImageChange: (image: File | null) => void
 }
 
 /** Optional product image with a preview. */
-export function PhotoCard({ image, onImageChange }: PhotoCardProps) {
+export function PhotoCard({ image, error, onImageChange }: PhotoCardProps) {
   const { t } = useTranslation()
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
 
@@ -62,29 +65,40 @@ export function PhotoCard({ image, onImageChange }: PhotoCardProps) {
             </p>
           </div>
         ) : (
-          <label className="flex cursor-pointer items-center gap-3 border border-dashed p-4 text-muted-foreground hover:bg-muted/50 has-focus-visible:ring-1 has-focus-visible:ring-ring/50">
-            <ImagePlus className="size-5 shrink-0" />
-            <span>
-              <span className="block text-xs font-medium text-foreground">
-                {t('createProduct.photo.optional')}
+          <>
+            <label className="flex cursor-pointer items-center gap-3 border border-dashed p-4 text-muted-foreground hover:bg-muted/50 has-focus-visible:ring-1 has-focus-visible:ring-ring/50">
+              <ImagePlus className="size-5 shrink-0" />
+              <span>
+                <span className="block text-xs font-medium text-foreground">
+                  {t('createProduct.photo.optional')}
+                </span>
+                <span className="block text-xs">
+                  {t('createProduct.photo.upload')}
+                </span>
               </span>
-              <span className="block text-xs">
-                {t('createProduct.photo.upload')}
-              </span>
-            </span>
 
-            {/* sr-only (not hidden) so it's still reachable with the keyboard */}
-            <input
-              type="file"
-              accept="image/*"
-              className="sr-only"
-              onChange={(e) => {
-                onImageChange(e.target.files?.[0] ?? null)
-                // Clear so picking the same file again (after removing it) still fires onChange
-                e.target.value = ''
-              }}
-            />
-          </label>
+              {/* sr-only (not hidden) so it's still reachable with the keyboard */}
+              <input
+                type="file"
+                accept={ACCEPTED_IMAGE_TYPES.join(',')}
+                className="sr-only"
+                onChange={(e) => {
+                  onImageChange(e.target.files?.[0] ?? null)
+                  // Clear so picking the same file again (after removing it) still fires onChange
+                  e.target.value = ''
+                }}
+              />
+            </label>
+            {error && (
+              <p
+                id="photo-error"
+                role="alert"
+                className="mt-2 text-xs text-destructive"
+              >
+                {t(`createProduct.photo.errors.${error}`)}
+              </p>
+            )}
+          </>
         )}
       </CardContent>
     </Card>

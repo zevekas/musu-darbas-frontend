@@ -31,6 +31,7 @@ function CreateProduct() {
     image,
     setImage,
     isValid,
+    imageError,
     toRequest,
     reset,
   } = useCreateProductPage()
@@ -68,7 +69,7 @@ function CreateProduct() {
         onTypeChange={setType}
       />
 
-      <PhotoCard image={image} onImageChange={setImage} />
+      <PhotoCard image={image} error={imageError} onImageChange={setImage} />
 
       <AddToRoomCard
         addToRoom={addToRoom}
