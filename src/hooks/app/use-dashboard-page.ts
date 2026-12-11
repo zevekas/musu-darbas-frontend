@@ -1,15 +1,14 @@
 import { useMemo, useState } from 'react'
-import type { ProductStatus } from '../use-products'
-import type { RoomProduct } from '../use-room-products'
+import { getStockLevel } from '../use-room-products'
+import type { RoomProduct, StockLevel } from '../use-room-products'
 
 export const TOP_PRODUCTS_COUNT = 6
 
 // Most urgent first, so the "top" items are the ones that need attention
-const URGENCY: Record<ProductStatus, number> = {
-  EMPTY: 0,
-  QUARTER: 1,
-  HALF: 2,
-  FULL: 3,
+const URGENCY: Record<StockLevel, number> = {
+  OUT: 0,
+  LOW: 1,
+  IN_STOCK: 2,
 }
 
 export function useDashboardPage(products: RoomProduct[] = []) {
@@ -20,13 +19,14 @@ export function useDashboardPage(products: RoomProduct[] = []) {
     () =>
       [...products].sort(
         (a, b) =>
-          URGENCY[a.status] - URGENCY[b.status] || a.name.localeCompare(b.name),
+          URGENCY[getStockLevel(a)] - URGENCY[getStockLevel(b)] ||
+          a.name.localeCompare(b.name),
       ),
     [products],
   )
 
   const runningOutCount = sortedProducts.filter(
-    (product) => product.status === 'EMPTY' || product.status === 'QUARTER',
+    (product) => getStockLevel(product) !== 'IN_STOCK',
   ).length
 
   const searching = query.trim() !== ''

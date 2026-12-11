@@ -77,7 +77,8 @@
       "add": "Add item",
       "total": "Total amount",
       "missingProduct": "Product not in the list?",
-      "createProduct": "Create a new product type"
+      "createProduct": "Create a new product type",
+      "setsToFull": "Will be set to full"
     },
     "details": {
       "title": "Additional information",
@@ -214,7 +215,12 @@
       "updated": "Updated {{time}}",
       "update": "Update",
       "noResults": "No items match your search.",
-      "empty": "This room has no supplies yet."
+      "empty": "This room has no supplies yet.",
+      "stockLevel": {
+        "IN_STOCK": "In stock",
+        "LOW": "Running low",
+        "OUT": "Out of stock"
+      }
     },
     "members": {
       "title": "Members",

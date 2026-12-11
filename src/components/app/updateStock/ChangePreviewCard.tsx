@@ -4,35 +4,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import type { ProductStatus } from '#/hooks/use-products'
 import type { useUpdateStockPage } from '#/hooks/app/use-update-stock-page'
+import { LEVEL_BADGE } from '#/lib/stock-styles'
+import { StatusBar } from '#/components/app/StatusBar'
 
 type ChangePreviewCardProps = {
   form: ReturnType<typeof useUpdateStockPage>
-}
-
-const STATUS_STYLE: Record<
-  ProductStatus,
-  { badge: string; fill: string; segments: number }
-> = {
-  FULL: {
-    badge: 'bg-emerald-50 text-emerald-700',
-    fill: 'bg-emerald-500',
-    segments: 4,
-  },
-  HALF: {
-    badge: 'bg-sky-50 text-sky-700',
-    fill: 'bg-sky-500',
-    segments: 2,
-  },
-  QUARTER: {
-    badge: 'bg-amber-50 text-amber-700',
-    fill: 'bg-amber-500',
-    segments: 1,
-  },
-  EMPTY: {
-    badge: 'bg-red-50 text-red-700',
-    fill: 'bg-red-500',
-    segments: 0,
-  },
 }
 
 function StatusPreview({
@@ -43,28 +19,15 @@ function StatusPreview({
   alignRight?: boolean
 }) {
   const { t } = useTranslation()
-  const style = STATUS_STYLE[status]
 
   return (
     <div className="space-y-2">
       <p className="font-semibold">{t(`dashboard.status.${status}`)}</p>
 
-      <div
-        className={cn(
-          'flex gap-1',
-          alignRight ? 'justify-end' : 'justify-start',
-        )}
-      >
-        {Array.from({ length: 4 }, (_, index) => (
-          <div
-            key={index}
-            className={cn(
-              'h-2 w-5 rounded-full',
-              index < style.segments ? style.fill : 'bg-muted',
-            )}
-          />
-        ))}
-      </div>
+      <StatusBar
+        status={status}
+        className={alignRight ? 'justify-end' : 'justify-start'}
+      />
     </div>
   )
 }
@@ -116,7 +79,7 @@ export function ChangePreviewCard({ form }: ChangePreviewCardProps) {
                     </span>
                   </p>
                 ) : (
-                  <StatusPreview status={product.status} />
+                  <StatusPreview status={product.status ?? 'EMPTY'} />
                 )}
               </div>
 
@@ -142,7 +105,7 @@ export function ChangePreviewCard({ form }: ChangePreviewCardProps) {
               </div>
             </div>
 
-            {form.isQuantityProduct && form.newStatus && (
+            {form.isQuantityProduct && form.newLevel && (
               <div className="flex items-center justify-between gap-2 border-t pt-4">
                 <span className="text-xs text-muted-foreground">
                   {t('updateStock.preview.newStatus')}
@@ -151,10 +114,10 @@ export function ChangePreviewCard({ form }: ChangePreviewCardProps) {
                 <span
                   className={cn(
                     'rounded-full px-2 py-1 text-xs font-medium',
-                    STATUS_STYLE[form.newStatus].badge,
+                    LEVEL_BADGE[form.newLevel],
                   )}
                 >
-                  {t(`dashboard.status.${form.newStatus}`)}
+                  {t(`dashboard.stock.stockLevel.${form.newLevel}`)}
                 </span>
               </div>
             )}

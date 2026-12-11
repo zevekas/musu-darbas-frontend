@@ -39,7 +39,7 @@ function AddPurchase() {
     isValid,
     toRequest,
     reset,
-  } = useAddPurchasePage(currentUser?.userId)
+  } = useAddPurchasePage(currentUser?.userId, products.data)
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()

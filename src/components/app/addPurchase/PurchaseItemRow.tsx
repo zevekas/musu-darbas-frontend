@@ -35,7 +35,8 @@ export function PurchaseItemRow({
 }: PurchaseItemRowProps) {
   const { t } = useTranslation()
 
-  const selectedName = products.find((p) => p.id === item.productId)?.name
+  const selected = products.find((p) => p.id === item.productId)
+  const isStatusProduct = selected?.type === 'STATUS'
 
   return (
     <div className="grid grid-cols-2 gap-3 border p-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_2.25rem] sm:items-end sm:gap-4 sm:border-0 sm:p-0">
@@ -71,7 +72,7 @@ export function PurchaseItemRow({
                   : t('addPurchase.items.productPlaceholder')
               }
             >
-              {selectedName}
+              {selected?.name}
             </SelectValue>
           </SelectTrigger>
 
@@ -85,21 +86,33 @@ export function PurchaseItemRow({
         </Select>
       </div>
 
-      <div className="space-y-1.5 sm:space-y-0">
-        <Label htmlFor={`quantity-${item.id}`} className="sm:sr-only">
-          {t('addPurchase.items.quantity')}
-        </Label>
-        <Input
-          id={`quantity-${item.id}`}
-          type="number"
-          inputMode="numeric"
-          min="1"
-          step="1"
-          placeholder="0"
-          value={item.quantity}
-          onChange={(e) => onChange('quantity', e.target.value)}
-        />
-      </div>
+      {isStatusProduct ? (
+        // Not countable: no quantity, buying it sets the product to FULL
+        <div className="space-y-1.5 sm:space-y-0">
+          <span className="text-sm font-medium sm:hidden">
+            {t('addPurchase.items.quantity')}
+          </span>
+          <p className="flex h-9 items-center text-sm text-muted-foreground">
+            {t('addPurchase.items.setsToFull')}
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-1.5 sm:space-y-0">
+          <Label htmlFor={`quantity-${item.id}`} className="sm:sr-only">
+            {t('addPurchase.items.quantity')}
+          </Label>
+          <Input
+            id={`quantity-${item.id}`}
+            type="number"
+            inputMode="numeric"
+            min="1"
+            step="1"
+            placeholder="0"
+            value={item.quantity}
+            onChange={(e) => onChange('quantity', e.target.value)}
+          />
+        </div>
+      )}
 
       <div className="space-y-1.5 sm:space-y-0">
         <Label htmlFor={`line-total-${item.id}`} className="sm:sr-only">

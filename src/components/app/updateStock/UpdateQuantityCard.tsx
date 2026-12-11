@@ -13,9 +13,11 @@ import { cn } from '@/lib/utils'
 import { formatRelativeTime } from '#/lib/format'
 import { QuantityInput } from './QuantityInput'
 import { StatusInput } from './StatusInput'
-import type { ProductStatus } from '#/hooks/use-products'
+import { getStockLevel } from '#/hooks/use-room-products'
 import type { RoomProduct } from '#/hooks/use-room-products'
 import type { useUpdateStockPage } from '#/hooks/app/use-update-stock-page'
+import { LEVEL_BADGE } from '#/lib/stock-styles'
+import { StatusBar } from '#/components/app/StatusBar'
 
 type UpdateQuantityCardProps = {
   products: RoomProduct[]
@@ -23,32 +25,6 @@ type UpdateQuantityCardProps = {
   productsError: boolean
   form: ReturnType<typeof useUpdateStockPage>
   onSelectProduct: (id: string) => void
-}
-
-const STATUS_STYLE: Record<
-  ProductStatus,
-  { badge: string; fill: string; segments: number }
-> = {
-  FULL: {
-    badge: 'bg-emerald-50 text-emerald-700',
-    fill: 'bg-emerald-500',
-    segments: 4,
-  },
-  HALF: {
-    badge: 'bg-sky-50 text-sky-700',
-    fill: 'bg-sky-500',
-    segments: 2,
-  },
-  QUARTER: {
-    badge: 'bg-amber-50 text-amber-700',
-    fill: 'bg-amber-500',
-    segments: 1,
-  },
-  EMPTY: {
-    badge: 'bg-red-50 text-red-700',
-    fill: 'bg-red-500',
-    segments: 0,
-  },
 }
 
 export function UpdateQuantityCard({
@@ -142,19 +118,11 @@ export function UpdateQuantityCard({
                     {form.currentAmount} {t('updateStock.form.unit')}
                   </p>
                 ) : (
-                  <div className="flex gap-1">
-                    {Array.from({ length: 4 }, (_, index) => (
-                      <div
-                        key={index}
-                        className={cn(
-                          'h-2 w-5 rounded-full',
-                          index < STATUS_STYLE[product.status].segments
-                            ? STATUS_STYLE[product.status].fill
-                            : 'bg-background',
-                        )}
-                      />
-                    ))}
-                  </div>
+                  <StatusBar
+                    status={product.status}
+                    label={t(`dashboard.status.${product.status ?? 'EMPTY'}`)}
+                    emptyClassName="bg-background"
+                  />
                 )}
               </div>
 
@@ -162,10 +130,10 @@ export function UpdateQuantityCard({
                 <span
                   className={cn(
                     'rounded-full px-2 py-1 text-xs font-medium',
-                    STATUS_STYLE[product.status].badge,
+                    LEVEL_BADGE[getStockLevel(product)],
                   )}
                 >
-                  {t(`dashboard.status.${product.status}`)}
+                  {t(`dashboard.stock.stockLevel.${getStockLevel(product)}`)}
                 </span>
 
                 <p className="text-right text-xs text-muted-foreground">

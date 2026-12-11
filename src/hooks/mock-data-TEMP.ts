@@ -106,7 +106,7 @@ export const mockRoomProducts: RoomProduct[] = [
     type: 'QUANTITY',
     imageUrl: null,
     amount: 8,
-    status: 'FULL',
+    status: null,
     updatedAt: minutesAgo(120),
   },
   {
@@ -116,7 +116,7 @@ export const mockRoomProducts: RoomProduct[] = [
     type: 'QUANTITY',
     imageUrl: null,
     amount: 3,
-    status: 'QUARTER',
+    status: null,
     updatedAt: minutesAgo(25),
   },
   {
@@ -136,7 +136,7 @@ export const mockRoomProducts: RoomProduct[] = [
     type: 'QUANTITY',
     imageUrl: null,
     amount: 0,
-    status: 'EMPTY',
+    status: null,
     updatedAt: minutesAgo(200),
   },
   {
@@ -146,7 +146,7 @@ export const mockRoomProducts: RoomProduct[] = [
     type: 'QUANTITY',
     imageUrl: null,
     amount: 2,
-    status: 'FULL',
+    status: null,
     updatedAt: minutesAgo(60 * 22),
   },
   {
@@ -156,7 +156,7 @@ export const mockRoomProducts: RoomProduct[] = [
     type: 'QUANTITY',
     imageUrl: null,
     amount: 14,
-    status: 'FULL',
+    status: null,
     updatedAt: minutesAgo(60 * 48),
   },
   {

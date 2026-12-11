@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { MAX_QUANTITY } from '#/hooks/use-room-products'
+import { MAX_QUANTITY, getStockLevel } from '#/hooks/use-room-products'
 import type {
   RoomProduct,
+  StockLevel,
   UpdateRoomAmountRequest,
   UpdateRoomStatusRequest,
 } from '#/hooks/use-room-products'
@@ -43,13 +44,11 @@ export function useUpdateStockPage(products: RoomProduct[] = []) {
     ? newAmount !== currentAmount
     : isStatusProduct && status !== currentStatus
 
-  const newStatus: ProductStatus | undefined = !isValid
-    ? undefined
-    : isStatusProduct
-      ? status
-      : newAmount === 0
-        ? 'EMPTY'
-        : undefined
+  // Stock level a QUANTITY product will have after saving
+  const newLevel: StockLevel | undefined =
+    isValid && isQuantityProduct
+      ? getStockLevel({ ...selectedProduct, amount: newAmount })
+      : undefined
 
   function selectProduct(id: string) {
     const product = products.find((p) => p.id === id)
@@ -123,7 +122,7 @@ export function useUpdateStockPage(products: RoomProduct[] = []) {
     currentAmount,
     currentStatus,
     newAmount,
-    newStatus,
+    newLevel,
     isQuantityValid,
     isValid,
     hasChanges,

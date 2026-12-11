@@ -5,6 +5,9 @@ import { mockRoomProducts } from './mock-data-TEMP'
 export const ROOM_PRODUCTS_KEY = 'room_products' as const
 export const MAX_QUANTITY = 2_147_483_647
 
+export type StockLevel = 'IN_STOCK' | 'LOW' | 'OUT'
+export const LOW_STOCK_THRESHOLD = 2 // countable: this many or fewer counts as "low"
+
 export type RoomProduct = {
   id: string
   productId: string
@@ -12,7 +15,7 @@ export type RoomProduct = {
   type: ProductType
   imageUrl: string | null
   amount: number | null // QUANTITY product only
-  status: ProductStatus
+  status: ProductStatus | null
   updatedAt: string
 }
 
@@ -115,4 +118,20 @@ export function useUpdateRoomStatus() {
       })
     },
   })
+}
+
+export function getStockLevel(product: RoomProduct): StockLevel {
+  if (product.type === 'QUANTITY') {
+    const amount = product.amount ?? 0
+    if (amount === 0) return 'OUT'
+    return amount <= LOW_STOCK_THRESHOLD ? 'LOW' : 'IN_STOCK'
+  }
+  switch (product.status) {
+    case 'EMPTY':
+      return 'OUT'
+    case 'QUARTER':
+      return 'LOW'
+    default:
+      return 'IN_STOCK' // FULL, HALF: the bar shows the detail
+  }
 }
