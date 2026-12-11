@@ -62,41 +62,18 @@ export const mockMonthExpense: RoomExpenses = {
 }
 
 export const mockRoomMembers: RoomMember[] = [
-  { userId: 'u1', username: 'Matas', isCurrentUser: true },
-  { userId: 'u2', username: 'Vykintas', isCurrentUser: false },
+  { userId: 'u1', username: 'Vykintas', isCurrentUser: true },
+  { userId: 'u2', username: 'Vytas', isCurrentUser: false },
   { userId: 'u3', username: 'Kipras', isCurrentUser: false },
+  { userId: 'u4', username: 'Vilius', isCurrentUser: false },
+  { userId: 'u5', username: 'Greta', isCurrentUser: false },
+  { userId: 'u6', username: 'Kiril', isCurrentUser: false },
 ]
 
-export const mockRoomMemberBalances: RoomMemberBalance[] = [
-  {
-    userId: 'u1',
-    username: 'Matas',
-    roomNumber: '204',
-    balance: -6,
-    isCurrentUser: true,
-  },
-  {
-    userId: 'u2',
-    username: 'Vykintas',
-    roomNumber: '203',
-    balance: 18,
-    isCurrentUser: false,
-  },
-  {
-    userId: 'u3',
-    username: 'Kipras',
-    roomNumber: '204',
-    balance: -9,
-    isCurrentUser: false,
-  },
-  {
-    userId: 'u4',
-    username: 'Vilius',
-    roomNumber: '203',
-    balance: -3,
-    isCurrentUser: false,
-  },
-]
+const mockBalanceAmounts = [-6, 18, -9, -3, 0, 0]
+export const mockRoomMemberBalances: RoomMemberBalance[] = mockRoomMembers.map(
+  (m, i) => ({ ...m, balance: mockBalanceAmounts[i] ?? 0 }),
+)
 
 export const mockRoomProducts: RoomProduct[] = [
   {

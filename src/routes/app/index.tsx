@@ -9,7 +9,7 @@ import { useRoomActivity } from '#/hooks/use-room-activity'
 import { useDashboardPage } from '#/hooks/app/use-dashboard-page'
 import { StockSection } from '#/components/app/dashboard/StockSection'
 import { ActivityFeed } from '#/components/app/dashboard/ActivityFeed'
-import { MembersCard } from '#/components/app/dashboard/MembersCard'
+import { BalancesCard } from '#/components/app/dashboard/BalancesCard'
 import { ExpensesCard } from '#/components/app/dashboard/ExpensesCard'
 
 export const Route = createFileRoute('/app/')({
@@ -75,10 +75,10 @@ function Dashboard() {
         </div>
 
         <aside className="min-w-0 space-y-6">
-          <MembersCard
-            members={balances.data}
-            membersLoading={balances.isPending}
-            membersError={balances.isError}
+          <BalancesCard
+            balances={balances.data}
+            balancesLoading={balances.isPending}
+            balancesError={balances.isError}
           />
 
           <ExpensesCard

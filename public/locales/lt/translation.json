@@ -1,5 +1,7 @@
 {
-  "language": { "change": "Pakeisti kalbą" },
+  "language": {
+    "change": "Pakeisti kalbą"
+  },
   "nav": {
     "dashboard": "Apžvalga",
     "addPurchase": "Pridėti pirkinį",
@@ -11,7 +13,22 @@
       "dashboard": "Puslapis"
     },
     "sidebar": {
-      "groupSettings": "Grupės nustatymai"
+      "members": {
+        "title": "Nariai",
+        "you": "Jūs",
+        "more": "+{{count}} daugiau",
+        "invite": "Pakviesti žmones",
+        "showLess": "Rodyti mažiau"
+      },
+      "invite": {
+        "title": "Pakviesti į kambarį",
+        "description": "Pakviestasis bus prijungtas prie {{address}}, kambarys {{room}}.",
+        "linkLabel": "Pakvietimo nuoroda",
+        "copy": "Kopijuoti",
+        "copied": "Nukopijuota",
+        "share": "Dalintis",
+        "shareText": "{{from}} kviečia prisijungti prie kambario BarakOK"
+      }
     },
     "footer": {
       "privacyPolicy": "Privatumo politika",
@@ -227,17 +244,17 @@
       }
     },
     "members": {
-      "title": "Nariai",
       "count_one": "{{count}} narys",
       "count_few": "{{count}} nariai",
       "count_many": "{{count}} narių",
-      "count_other": "{{count}} nario",
+      "count_other": "{{count}} nario"
+    },
+    "balances": {
+      "title": "Balansai",
       "yourBalance": "Jūsų balansas",
       "debt": "Skola",
       "claimable": "Atgautina suma",
-      "settled": "Išlyginta",
-      "youRoom": "Jūs · Kambarys {{room}}",
-      "invite": "Pakviesti narį"
+      "settled": "Išlyginta"
     },
     "expenses": {
       "title": "{{month}} išlaidos",

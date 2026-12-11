@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Package } from 'lucide-react'
 import { Card } from '@/components/ui/card'
@@ -20,14 +21,13 @@ const tintFor = (name: string) =>
 
 type ProductCardProps = {
   product: RoomProduct
-  onUpdate?: (product: RoomProduct) => void
 }
 
 /**
  * Mobile: a compact row (icon, name, stock), the whole row opens the update.
  * sm and up: a card with the stock below the name and an update footer.
  */
-export function ProductCard({ product, onUpdate }: ProductCardProps) {
+export function ProductCard({ product }: ProductCardProps) {
   const { t, i18n } = useTranslation()
   const level = getStockLevel(product)
   const statusLabel = t(`dashboard.stock.stockLevel.${level}`)
@@ -61,7 +61,7 @@ export function ProductCard({ product, onUpdate }: ProductCardProps) {
   )
 
   return (
-    <Card className="relative gap-0 p-3 transition-colors max-sm:has-[button:hover]:bg-muted/50 sm:p-4">
+    <Card className="relative gap-0 p-3 transition-colors max-sm:has-[a:hover]:bg-muted/50 sm:p-4">
       <div className="flex items-center gap-3">
         <div
           className={cn(
@@ -104,15 +104,15 @@ export function ProductCard({ product, onUpdate }: ProductCardProps) {
         <span className="hidden text-muted-foreground sm:inline">
           {updatedLabel}
         </span>
-        {/* On mobile the button covers the whole card (stretched link) */}
-        <button
-          type="button"
-          onClick={() => onUpdate?.(product)}
+        {/* Opens the update page with this product picked. On mobile the link covers the whole card (stretched link) */}
+        <Link
+          to="/app/update-stock"
+          search={{ product: product.id }}
           aria-label={`${t('dashboard.stock.update')}: ${product.name}`}
           className="shrink-0 font-medium text-primary hover:underline focus-visible:outline-none max-sm:after:absolute max-sm:after:inset-0 max-sm:focus-visible:after:ring-2 max-sm:focus-visible:after:ring-ring/50"
         >
           <span className="max-sm:sr-only">{t('dashboard.stock.update')}</span>
-        </button>
+        </Link>
       </div>
     </Card>
   )

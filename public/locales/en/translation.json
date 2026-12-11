@@ -1,5 +1,7 @@
 {
-  "language": { "change": "Change language" },
+  "language": {
+    "change": "Change language"
+  },
   "nav": {
     "dashboard": "Overview",
     "addPurchase": "Add purchase",
@@ -11,7 +13,22 @@
       "dashboard": "Dashboard"
     },
     "sidebar": {
-      "groupSettings": "Group settings"
+      "members": {
+        "title": "Members",
+        "you": "You",
+        "more": "+{{count}} more",
+        "invite": "Invite people",
+        "showLess": "Show less"
+      },
+      "invite": {
+        "title": "Invite to room",
+        "description": "They will join {{address}}, room {{room}}.",
+        "linkLabel": "Invite link",
+        "copy": "Copy",
+        "copied": "Copied",
+        "share": "Share",
+        "shareText": "{{from}} invites you to join their room on BarakOK"
+      }
     },
     "footer": {
       "privacyPolicy": "Privacy policy",
@@ -223,15 +240,15 @@
       }
     },
     "members": {
-      "title": "Members",
       "count_one": "{{count}} member",
-      "count_other": "{{count}} members",
+      "count_other": "{{count}} members"
+    },
+    "balances": {
+      "title": "Balances",
       "yourBalance": "Your balance",
       "debt": "Owed",
       "claimable": "To claim",
-      "settled": "Settled",
-      "youRoom": "You · Room {{room}}",
-      "invite": "Invite member"
+      "settled": "Settled"
     },
     "expenses": {
       "title": "{{month}} expenses",
