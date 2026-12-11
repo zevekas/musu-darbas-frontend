@@ -12,7 +12,6 @@ export type RoomMember = {
 
 /** Room member with their share of the room's expenses. */
 export type RoomMemberBalance = RoomMember & {
-  roomNumber: string
   balance: number
 }
 

@@ -7,18 +7,17 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarFooter,
   useSidebar,
 } from '../ui/sidebar'
 import {
   Boxes,
   PackagePlus,
   LayoutDashboard,
-  Settings,
   ShoppingCart,
   Newspaper,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { SidebarMembers } from './sidebar/SidebarMembers'
 
 export default function AppSidebar() {
   const { t } = useTranslation()
@@ -84,20 +83,9 @@ export default function AppSidebar() {
             ))}
           </SidebarMenu>
         </SidebarGroup>
-      </SidebarContent>
 
-      <SidebarFooter>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild disabled>
-              <Link to="/app" onClick={closeOnMobile}>
-                <Settings />
-                <span>{t('nav.sidebar.groupSettings')}</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
+        <SidebarMembers />
+      </SidebarContent>
     </Sidebar>
   )
 }
