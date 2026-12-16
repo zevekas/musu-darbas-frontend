@@ -41,7 +41,7 @@ export function ActivityFeed({
       <Card className="mt-4 gap-0 divide-y p-0">
         {activityLoading &&
           Array.from({ length: 3 }, (_, i) => (
-            <Skeleton key={i} className="m-4 h-12" />
+            <Skeleton key={i} className="m-4 h-10" />
           ))}
         {activityError && (
           <p role="alert" className="p-5 text-sm text-destructive">
@@ -69,7 +69,7 @@ export function ActivityFeed({
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm">
+              <p className="text-sm break-words sm:truncate">
                 {item.kind === 'STOCK_UPDATE'
                   ? t('dashboard.activity.stockUpdated', {
                       user: item.username,

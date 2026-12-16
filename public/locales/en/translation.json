@@ -13,6 +13,7 @@
       "dashboard": "Dashboard"
     },
     "sidebar": {
+      "close": "Close menu",
       "members": {
         "title": "Members",
         "you": "You",
@@ -29,10 +30,6 @@
         "share": "Share",
         "shareText": "{{from}} invites you to join their room on BarakOK"
       }
-    },
-    "footer": {
-      "privacyPolicy": "Privacy policy",
-      "termsAndConditions": "Terms"
     }
   },
   "auth": {
@@ -45,6 +42,7 @@
       "description": "Choose a username and enter your dorm and room.",
       "username": "Username",
       "usernamePlaceholder": "John Smith",
+      "usernameHint": "At least {{min}} characters",
       "dorm": "Dorm",
       "dormPlaceholder": "Select a dorm",
       "roomNumber": "Room number",
@@ -120,10 +118,15 @@
   },
   "common": {
     "loading": "Loading...",
-    "error": "Error"
+    "error": "Error",
+    "loadFailed": "Couldn’t load the page.",
+    "retry": "Try again",
+    "notFound": "Page not found.",
+    "goHome": "Go to home page"
   },
   "createProduct": {
-    "back": "Back to purchase",
+    "back": "Back to dashboard",
+    "backToPurchase": "Back to purchase",
     "title": "Create product type",
     "description": "Describe a new product. If needed, add it to your room right away.",
     "info": {
@@ -167,6 +170,7 @@
     "requiredFields": "* Required fields",
     "created": "Product type “{{name}}” created.",
     "errors": {
+      "duplicateName": "This product already exists.",
       "createFailed": "Couldn’t create the product type. Please try again."
     }
   },
@@ -189,7 +193,7 @@
       "decrease": "Decrease quantity",
       "increase": "Increase quantity",
       "reason": "Reason (optional)",
-      "reasonPlaceholder": "Enter the reason for the quantity change"
+      "reasonPlaceholder": "Enter the reason for the change"
     },
     "preview": {
       "title": "Change summary",
@@ -208,9 +212,9 @@
       "noProducts": "There are no products.",
       "invalidQuantity": "Enter a valid non-negative integer.",
       "invalidDelta": "Enter a valid integer. The resulting quantity cannot be negative.",
-      "saveFailed": "Could not update the quantity. Please try again."
+      "saveFailed": "Could not update the stock. Please try again."
     },
-    "saved": "Product quantity updated successfully."
+    "saved": "Stock updated successfully."
   },
   "dashboard": {
     "title": "Room overview",
@@ -295,7 +299,6 @@
     },
     "list": {
       "title": "All events",
-      "loading": "Loading...",
       "empty": "No activity yet."
     },
     "kind": {

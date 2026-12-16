@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { MAX_QUANTITY } from '../use-room-products'
 import type { CreatePurchaseRequest, PurchaseItem } from '../use-purchases'
 import type { Product } from '../use-products'
 
@@ -17,15 +18,33 @@ const emptyItem = (id: number): PurchaseItemDraft => ({
 
 const roundMoney = (value: number) => Math.round(value * 100) / 100
 
+type PurchaseDraft = {
+  items: PurchaseItemDraft[]
+  selectedPaidBy: string
+  purchaseDate: string
+  note: string
+}
+
+/** Unfinished purchase, kept while the user leaves to create a product type */
+let keptDraft: PurchaseDraft | null = null
+
 export function useAddPurchasePage(
   defaultPaidBy = '',
   products: Product[] = [],
 ) {
-  const [items, setItems] = useState<PurchaseItemDraft[]>([emptyItem(1)])
-  const [selectedPaidBy, setPaidBy] = useState('')
-  const [purchaseDate, setPurchaseDate] = useState(today)
+  const [draft] = useState(keptDraft)
+  const [items, setItems] = useState<PurchaseItemDraft[]>(
+    draft?.items ?? [emptyItem(1)],
+  )
+  const [selectedPaidBy, setPaidBy] = useState(draft?.selectedPaidBy ?? '')
+  const [purchaseDate, setPurchaseDate] = useState(draft?.purchaseDate ?? today)
   const maxPurchaseDate = today()
-  const [note, setNote] = useState('')
+  const [note, setNote] = useState(draft?.note ?? '')
+
+  // Restored above, use it only once
+  useEffect(() => {
+    keptDraft = null
+  }, [])
 
   const paidBy = selectedPaidBy || defaultPaidBy
 
@@ -74,6 +93,7 @@ export function useAddPurchasePage(
         item.productId !== '' &&
         (isStatusItem(item) ||
           (Number(item.quantity) >= 1 &&
+            Number(item.quantity) <= MAX_QUANTITY &&
             Number.isInteger(Number(item.quantity)))) &&
         Number(item.lineTotal) >= 0.01,
     ) &&
@@ -92,6 +112,10 @@ export function useAddPurchasePage(
         lineTotal: roundMoney(Number(item.lineTotal)),
       })),
     }
+  }
+
+  function keepDraft() {
+    keptDraft = { items, selectedPaidBy, purchaseDate, note }
   }
 
   function reset() {
@@ -116,6 +140,7 @@ export function useAddPurchasePage(
     totalAmount,
     isValid,
     toRequest,
+    keepDraft,
     reset,
   }
 }

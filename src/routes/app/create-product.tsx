@@ -3,23 +3,35 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { useCreateProduct } from '#/hooks/use-products'
+import { useCreateProduct, useProducts } from '#/hooks/use-products'
 import { useCreateProductPage } from '#/hooks/app/use-create-product-page'
 import { ProductInfoCard } from '#/components/app/createProduct/ProductInfoCard'
 import { PhotoCard } from '#/components/app/createProduct/PhotoCard'
 import { AddToRoomCard } from '#/components/app/createProduct/AddToRoomCard'
 
+type CreateProductSearch = {
+  /** Set when opened from the purchase form, so "back" returns there */
+  from?: 'purchase'
+}
+
 export const Route = createFileRoute('/app/create-product')({
+  validateSearch: (search: Record<string, unknown>): CreateProductSearch => ({
+    from: search.from === 'purchase' ? 'purchase' : undefined,
+  }),
   component: CreateProduct,
 })
 
 function CreateProduct() {
   const { t } = useTranslation()
+  const products = useProducts()
   const createProduct = useCreateProduct()
+  const fromPurchase = Route.useSearch().from === 'purchase'
+  const backTo = fromPurchase ? '/app/add-purchase' : '/app'
 
   const {
     name,
     setName,
+    isDuplicateName,
     type,
     setType,
     addToRoom,
@@ -34,7 +46,7 @@ function CreateProduct() {
     imageError,
     toRequest,
     reset,
-  } = useCreateProductPage()
+  } = useCreateProductPage(products.data)
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -49,11 +61,17 @@ function CreateProduct() {
       {/* Header */}
       <div className="space-y-2">
         <Link
-          to="/app/add-purchase"
+          to={backTo}
           className="inline-flex items-center gap-2 text-[13px] leading-none font-medium text-muted-foreground hover:text-foreground uppercase"
         >
           <ArrowLeft className="size-3.5 shrink-0" />
-          <span>{t('createProduct.back')}</span>
+          <span>
+            {t(
+              fromPurchase
+                ? 'createProduct.backToPurchase'
+                : 'createProduct.back',
+            )}
+          </span>
         </Link>
 
         <h1 className="text-2xl font-medium">{t('createProduct.title')}</h1>
@@ -65,6 +83,7 @@ function CreateProduct() {
       <ProductInfoCard
         name={name}
         onNameChange={setName}
+        isDuplicateName={isDuplicateName}
         type={type}
         onTypeChange={setType}
       />
@@ -97,7 +116,7 @@ function CreateProduct() {
       {/* Mobile: full-width buttons, Create on top. Desktop: Cancel left, Create right. */}
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Button variant="outline" asChild className="w-full sm:w-auto">
-          <Link to="/app/add-purchase">{t('createProduct.button.cancel')}</Link>
+          <Link to={backTo}>{t('createProduct.button.cancel')}</Link>
         </Button>
 
         <Button

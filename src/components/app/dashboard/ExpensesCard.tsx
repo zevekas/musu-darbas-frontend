@@ -34,7 +34,7 @@ export function ExpensesCard({
 
   return (
     <Card className="gap-0 p-5">
-      {expensesLoading && <Skeleton className="h-28" />}
+      {expensesLoading && <Skeleton className="h-25" />}
       {expensesError && (
         <p role="alert" className="text-sm text-destructive">
           {t('common.error')}

@@ -2,9 +2,12 @@ import { useAuth } from '@clerk/react'
 import { useTranslation } from 'react-i18next'
 import { createFileRoute, Navigate, Link } from '@tanstack/react-router'
 import { EditUserDataForm } from '#/components/app/UserDataForm'
+import { PageError } from '#/components/PageError'
+import { PageLoader } from '#/components/PageLoader'
 import { Header } from '#/components/Header'
 import { Footer } from '#/components/Footer'
 import { useState } from 'react'
+import { useDorms } from '#/hooks/use-dorms'
 import { useUserData } from '#/hooks/use-user-data'
 
 export const Route = createFileRoute('/profile')({
@@ -12,10 +15,9 @@ export const Route = createFileRoute('/profile')({
 })
 
 function RouteComponent() {
-  const { t } = useTranslation()
   const { isLoaded, isSignedIn } = useAuth()
 
-  if (!isLoaded) return <div>{t('common.loading')}</div>
+  if (!isLoaded) return <PageLoader />
   if (!isSignedIn) return <Navigate to="/" />
 
   return <ProfilePage />
@@ -24,13 +26,14 @@ function RouteComponent() {
 function ProfilePage() {
   const { t } = useTranslation()
   const { getUserData, saveUserData } = useUserData()
+  useDorms() // the form needs it: load it together with the user data, not after
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
 
   const { data, isPending, isError } = getUserData
 
-  if (isPending) return <div>{t('common.loading')}</div>
-  if (isError) return <div>{t('common.error')}</div>
+  if (isPending) return <PageLoader />
+  if (isError) return <PageError onRetry={() => void getUserData.refetch()} />
   if (!data.username) return <Navigate to="/app" />
 
   return (

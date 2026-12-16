@@ -7,6 +7,7 @@ import { Check, ArrowLeft } from 'lucide-react'
 import { useRoomMembers } from '#/hooks/use-room-members'
 import { useCreatePurchase } from '#/hooks/use-purchases'
 import { useProducts } from '#/hooks/use-products'
+import { formatCurrency } from '#/lib/format'
 import { PurchaseDetailsCard } from '#/components/app/addPurchase/PurchaseDetailsCard'
 import { PurchaseItemsCard } from '#/components/app/addPurchase/PurchaseItemsCard'
 
@@ -15,7 +16,7 @@ export const Route = createFileRoute('/app/add-purchase')({
 })
 
 function AddPurchase() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   const members = useRoomMembers()
   const products = useProducts()
@@ -38,6 +39,7 @@ function AddPurchase() {
     totalAmount,
     isValid,
     toRequest,
+    keepDraft,
     reset,
   } = useAddPurchasePage(currentUser?.userId, products.data)
 
@@ -72,6 +74,7 @@ function AddPurchase() {
         onUpdateItem={updateItem}
         onAddItem={addItem}
         onRemoveItem={removeItem}
+        onCreateProduct={keepDraft}
       />
 
       <PurchaseDetailsCard
@@ -113,7 +116,7 @@ function AddPurchase() {
           <Check />
           {createPurchase.isPending
             ? t('addPurchase.button.saving')
-            : `${t('addPurchase.button.save')} · ${totalAmount.toFixed(2)} €`}
+            : `${t('addPurchase.button.save')} · ${formatCurrency(totalAmount, i18n.language)}`}
         </Button>
       </div>
     </form>

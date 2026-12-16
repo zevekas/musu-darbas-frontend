@@ -1,12 +1,48 @@
 <!doctype html>
-<html lang="en">
+<html lang="lt">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>musu-darbas-frontend</title>
+    <title>BarakOK</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      /* Start-up loader. Shown while #app is empty or renders <PageLoader /> */
+      #splash {
+        display: none;
+        position: fixed;
+        inset: 0;
+        place-items: center;
+      }
+      #app:empty ~ #splash,
+      #app:has([data-page-loading]) ~ #splash {
+        display: grid;
+        /* Fast loads finish before it becomes visible */
+        animation: splash-in 200ms 200ms both;
+      }
+      #splash::after {
+        content: '';
+        width: 28px;
+        height: 28px;
+        border: 3px solid oklch(0.925 0.005 214.3);
+        border-top-color: oklch(0.52 0.105 223.128);
+        border-radius: 50%;
+        animation: splash-spin 800ms linear infinite;
+      }
+      @keyframes splash-in {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes splash-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="app"></div>
+    <div id="splash" aria-hidden="true"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

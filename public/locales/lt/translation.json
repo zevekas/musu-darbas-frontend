@@ -13,6 +13,7 @@
       "dashboard": "Puslapis"
     },
     "sidebar": {
+      "close": "Uždaryti meniu",
       "members": {
         "title": "Nariai",
         "you": "Jūs",
@@ -29,10 +30,6 @@
         "share": "Dalintis",
         "shareText": "{{from}} kviečia prisijungti prie kambario BarakOK"
       }
-    },
-    "footer": {
-      "privacyPolicy": "Privatumo politika",
-      "termsAndConditions": "Sąlygos"
     }
   },
   "auth": {
@@ -45,6 +42,7 @@
       "description": "Pasirinkite naudotojo vardą ir nurodykite jūsų bendrabutį bei kambarį.",
       "username": "Naudotojo vardas",
       "usernamePlaceholder": "Vardenis Pavardenis",
+      "usernameHint": "Bent {{min}} simboliai",
       "dorm": "Bendrabutis",
       "dormPlaceholder": "Pasirinkite bendrabutį",
       "roomNumber": "Kambario numeris",
@@ -59,7 +57,7 @@
       "edit": {
         "title": "Atnaujinkite profilio duomenis",
         "back": "Atgal į puslapį",
-        "saveError": "Išaugant jūsų profilio duomenis įvyko klaida. Bandykite dar kartą.",
+        "saveError": "Išsaugant jūsų profilio duomenis įvyko klaida. Bandykite dar kartą.",
         "saved": "Jūsų profilio duomenys sėkmingai pakeisti ir išsaugoti!",
         "button": {
           "save": "Išsaugoti duomenis"
@@ -120,10 +118,15 @@
   },
   "common": {
     "loading": "Kraunama...",
-    "error": "Klaida"
+    "error": "Klaida",
+    "loadFailed": "Nepavyko įkelti puslapio.",
+    "retry": "Bandyti dar kartą",
+    "notFound": "Puslapis nerastas.",
+    "goHome": "Grįžti į pradžią"
   },
   "createProduct": {
-    "back": "Grįžti į pirkinį",
+    "back": "Grįžti į apžvalgą",
+    "backToPurchase": "Grįžti į pirkinį",
     "title": "Sukurti prekės tipą",
     "description": "Aprašykite naują prekę. Jei reikia, iš karto pridėkite ją į kambarį.",
     "info": {
@@ -167,6 +170,7 @@
     "requiredFields": "* Privalomi laukai",
     "created": "Prekės tipas „{{name}}“ sukurtas.",
     "errors": {
+      "duplicateName": "Tokia prekė jau yra.",
       "createFailed": "Nepavyko sukurti prekės tipo. Bandykite dar kartą."
     }
   },
@@ -189,7 +193,7 @@
       "decrease": "Sumažinti kiekį",
       "increase": "Padidinti kiekį",
       "reason": "Priežastis (neprivaloma)",
-      "reasonPlaceholder": "Įveskite kiekio pakeitimo priežastį"
+      "reasonPlaceholder": "Įveskite pakeitimo priežastį"
     },
     "preview": {
       "title": "Pakeitimo santrauka",
@@ -208,9 +212,9 @@
       "noProducts": "Nėra prekių.",
       "invalidQuantity": "Įveskite tinkamą neneigiamą sveikąjį skaičių.",
       "invalidDelta": "Įveskite tinkamą sveikąjį skaičių. Galutinis kiekis negali būti neigiamas.",
-      "saveFailed": "Nepavyko atnaujinti kiekio. Bandykite dar kartą."
+      "saveFailed": "Nepavyko atnaujinti atsargų. Bandykite dar kartą."
     },
-    "saved": "Prekės kiekis sėkmingai atnaujintas."
+    "saved": "Atsargos sėkmingai atnaujintos."
   },
   "dashboard": {
     "title": "Kambario apžvalga",
@@ -224,12 +228,12 @@
       "title": "Atsargos",
       "itemCount_one": "{{count}} prekė",
       "itemCount_few": "{{count}} prekės",
-      "itemCount_many": "{{count}} prekių",
-      "itemCount_other": "{{count}} prekės",
+      "itemCount_many": "{{count}} prekės",
+      "itemCount_other": "{{count}} prekių",
       "runningOut_one": "{{count}} prekė baigiasi",
       "runningOut_few": "{{count}} prekės baigiasi",
-      "runningOut_many": "{{count}} prekių baigiasi",
-      "runningOut_other": "{{count}} prekės baigiasi",
+      "runningOut_many": "{{count}} prekės baigiasi",
+      "runningOut_other": "{{count}} prekių baigiasi",
       "searchPlaceholder": "Ieškoti atsargų",
       "showAll": "Visos atsargos",
       "showLess": "Rodyti mažiau",
@@ -246,8 +250,8 @@
     "members": {
       "count_one": "{{count}} narys",
       "count_few": "{{count}} nariai",
-      "count_many": "{{count}} narių",
-      "count_other": "{{count}} nario"
+      "count_many": "{{count}} nario",
+      "count_other": "{{count}} narių"
     },
     "balances": {
       "title": "Balansai",
@@ -301,7 +305,6 @@
     },
     "list": {
       "title": "Visi įvykiai",
-      "loading": "Kraunama...",
       "empty": "Veiklos dar nėra."
     },
     "kind": {

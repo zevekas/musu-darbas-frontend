@@ -30,7 +30,7 @@ export function StatusInput({ status, onStatusChange }: StatusInputProps) {
               aria-pressed={selected}
               onClick={() => onStatusChange(value)}
               className={cn(
-                'space-y-3 border p-3 text-left',
+                'space-y-3 border p-3 text-left transition-colors',
                 selected ? 'border-primary bg-primary/5' : 'hover:bg-muted',
               )}
             >

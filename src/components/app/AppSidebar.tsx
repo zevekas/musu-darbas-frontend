@@ -15,19 +15,16 @@ import {
   LayoutDashboard,
   ShoppingCart,
   Newspaper,
+  X,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Button } from '../ui/button'
 import { SidebarMembers } from './sidebar/SidebarMembers'
 
 export default function AppSidebar() {
   const { t } = useTranslation()
   const matchRoute = useMatchRoute()
   const { isMobile, setOpenMobile } = useSidebar()
-
-  // On mobile the sidebar is a sheet over the page, close it after navigating
-  function closeOnMobile() {
-    if (isMobile) setOpenMobile(false)
-  }
 
   const mainNav = [
     { label: t('nav.dashboard'), icon: LayoutDashboard, to: '/app' },
@@ -58,29 +55,49 @@ export default function AppSidebar() {
             B
           </div>
           <span className="text-sm font-semibold">BarakOK</span>
+          {isMobile && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="ml-auto"
+              aria-label={t('nav.sidebar.close')}
+              onClick={() => setOpenMobile(false)}
+            >
+              <X />
+            </Button>
+          )}
         </div>
       </SidebarHeader>
 
       <SidebarContent>
         <SidebarGroup>
           <SidebarMenu>
-            {mainNav.map((item) => (
-              <SidebarMenuItem key={item.label}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={!!matchRoute({ to: item.to })}
-                >
-                  <Link
-                    to={item.to}
-                    activeOptions={{ exact: true }}
-                    onClick={closeOnMobile}
-                  >
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
+            {mainNav.map((item) => {
+              const isActive = !!matchRoute({ to: item.to })
+
+              return (
+                <SidebarMenuItem key={item.label}>
+                  <SidebarMenuButton asChild isActive={isActive}>
+                    {/* The open mobile sidebar is its own history entry (see
+                        useMobileSidebar): navigating replaces it, which also
+                        closes the sidebar. Already on the page: just close it */}
+                    <Link
+                      to={item.to}
+                      activeOptions={{ exact: true }}
+                      replace={isMobile}
+                      onClick={(e) => {
+                        if (!isMobile || !isActive) return
+                        e.preventDefault()
+                        setOpenMobile(false)
+                      }}
+                    >
+                      <item.icon />
+                      <span>{item.label}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              )
+            })}
           </SidebarMenu>
         </SidebarGroup>
 

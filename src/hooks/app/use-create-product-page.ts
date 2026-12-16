@@ -1,13 +1,19 @@
 import type {
   CreateProductInput,
+  Product,
   ProductStatus,
   ProductType,
 } from '../use-products'
 import { useState } from 'react'
+import { MAX_QUANTITY } from '../use-room-products'
 import { validateImage } from '../use-upload-image'
 import type { ImageValidationError } from '../use-upload-image'
 
-export function useCreateProductPage() {
+/** "pienas " and "Pienas" are the same product */
+const comparableName = (name: string) =>
+  name.trim().replace(/\s+/g, ' ').toLowerCase()
+
+export function useCreateProductPage(products: Product[] = []) {
   const [name, setName] = useState('')
   const [type, setType] = useState<ProductType>('QUANTITY')
   const [addToRoom, setAddToRoom] = useState(false)
@@ -19,10 +25,18 @@ export function useCreateProductPage() {
   )
 
   const quantityValid =
-    Number(quantity) >= 1 && Number.isInteger(Number(quantity))
+    Number(quantity) >= 1 &&
+    Number(quantity) <= MAX_QUANTITY &&
+    Number.isInteger(Number(quantity))
+
+  const isDuplicateName = products.some(
+    (product) => comparableName(product.name) === comparableName(name),
+  )
 
   const isValid =
-    name.trim() !== '' && (!addToRoom || type === 'STATUS' || quantityValid)
+    name.trim() !== '' &&
+    !isDuplicateName &&
+    (!addToRoom || type === 'STATUS' || quantityValid)
 
   function toRequest(): CreateProductInput {
     return {
@@ -58,6 +72,7 @@ export function useCreateProductPage() {
   return {
     name,
     setName,
+    isDuplicateName,
     type,
     setType,
     addToRoom,

@@ -18,6 +18,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { Skeleton } from '@/components/ui/skeleton'
+import { cn } from '@/lib/utils'
 import { useDorms } from '#/hooks/use-dorms.ts'
 import { useUserData } from '#/hooks/use-user-data.ts'
 import { useTranslation } from 'react-i18next'
@@ -36,6 +38,8 @@ type UserDataFormProps = {
   onSubmit: (values: UserDataValues) => void
 }
 
+const MIN_USERNAME_LENGTH = 3
+
 type EditUserDataFormProps = Omit<UserDataFormProps, 'mode' | 'initialValues'>
 
 const LABELS = {
@@ -50,12 +54,17 @@ const LABELS = {
 } as const
 
 export function EditUserDataForm(props: EditUserDataFormProps) {
-  const { t } = useTranslation()
   const { getUserData } = useUserData()
   const { data: dorms, isLoading: dormsLoading } = useDorms()
   const { data: user, isLoading: userLoading } = getUserData
 
-  if (userLoading || dormsLoading) return <div>{t('common.loading')}</div>
+  if (userLoading || dormsLoading) {
+    return (
+      <div className="flex justify-center p-4">
+        <Skeleton className="h-101 w-full max-w-md" />
+      </div>
+    )
+  }
 
   // useUserData returns the dorm address, the form works with the dorm id
   const dormId = dorms?.dorms.find((d) => d.address === user?.dorm)?.id
@@ -89,8 +98,14 @@ export function UserDataForm({
 
   const selectedDorm = dorms?.dorms.find((d) => String(d.id) === dormId)
 
+  // Only once something is typed, an untouched form shows no errors
+  const usernameTooShort =
+    username !== '' && username.trim().length < MIN_USERNAME_LENGTH
+
   const isValid =
-    username.trim().length >= 3 && dormId !== '' && roomNumber.trim() !== ''
+    username.trim().length >= MIN_USERNAME_LENGTH &&
+    dormId !== '' &&
+    roomNumber.trim() !== ''
 
   const hasChanges =
     !initialValues ||
@@ -128,7 +143,19 @@ export function UserDataForm({
                 onChange={(e) => setUsername(e.target.value)}
                 autoComplete="off"
                 placeholder={t('auth.profile.usernamePlaceholder')}
+                aria-describedby="username-hint"
               />
+              <p
+                id="username-hint"
+                className={cn(
+                  'text-xs',
+                  usernameTooShort
+                    ? 'text-destructive'
+                    : 'text-muted-foreground',
+                )}
+              >
+                {t('auth.profile.usernameHint', { min: MIN_USERNAME_LENGTH })}
+              </p>
             </div>
 
             <div className="space-y-2">

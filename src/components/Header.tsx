@@ -26,7 +26,7 @@ export function Header({
   return (
     <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b bg-background p-4">
       <div className="flex min-w-0 flex-1 items-center gap-3">{children}</div>
-      <div className="flex shrink-0 items-center gap-1 sm:gap-2.5">
+      <div className="flex min-h-8 shrink-0 items-center gap-1 sm:gap-2.5">
         {actions}
         <LanguageSwitcher />
         <Show when="signed-out">
