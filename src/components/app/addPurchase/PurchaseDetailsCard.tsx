@@ -9,6 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { DateInput } from '#/components/app/DateInput'
 import type { RoomMember } from '#/hooks/use-room-members'
 
 type PurchaseDetailsCardProps = {
@@ -93,12 +94,11 @@ export function PurchaseDetailsCard({
           <Label htmlFor="purchase-date">
             {t('addPurchase.details.purchaseDate')}
           </Label>
-          <Input
+          <DateInput
             id="purchase-date"
-            type="date"
             max={maxPurchaseDate}
             value={purchaseDate}
-            onChange={(e) => onPurchaseDateChange(e.target.value)}
+            onChange={onPurchaseDateChange}
           />
         </div>
 

@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
+import { formatCurrency } from '#/lib/format'
 import { PurchaseItemRow } from './PurchaseItemRow'
 import type {
   ItemField,
@@ -32,7 +33,7 @@ export function PurchaseItemsCard({
   onAddItem,
   onRemoveItem,
 }: PurchaseItemsCardProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   function availableProducts(item: PurchaseItemDraft) {
     return products.filter(
@@ -95,7 +96,7 @@ export function PurchaseItemsCard({
           <div className="flex items-baseline justify-between gap-2 text-sm sm:justify-end">
             <span>{t('addPurchase.items.total')}:</span>
             <span className="text-lg font-semibold">
-              {totalAmount.toFixed(2)} €
+              {formatCurrency(totalAmount, i18n.language)}
             </span>
           </div>
         </div>
@@ -104,6 +105,7 @@ export function PurchaseItemsCard({
           {t('addPurchase.items.missingProduct')}{' '}
           <Link
             to="/app/create-product"
+            search={{ from: 'purchase' }}
             className="font-medium text-primary hover:underline"
           >
             {t('addPurchase.items.createProduct')}

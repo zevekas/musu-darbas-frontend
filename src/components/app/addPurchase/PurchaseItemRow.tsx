@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { decimalSeparator, formatAmount } from '#/lib/format'
 import type {
   ItemField,
   PurchaseItemDraft,
@@ -33,7 +34,7 @@ export function PurchaseItemRow({
   onChange,
   onRemove,
 }: PurchaseItemRowProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   const selected = products.find((p) => p.id === item.productId)
   const isStatusProduct = selected?.type === 'STATUS'
@@ -120,13 +121,18 @@ export function PurchaseItemRow({
         </Label>
         <Input
           id={`line-total-${item.id}`}
-          type="number"
+          // Not type="number": that one uses the browser's language for the
+          // decimal separator, not the app's. Both "," and "." can be typed
+          type="text"
           inputMode="decimal"
-          min="0.01"
-          step="0.01"
-          placeholder="0.00"
-          value={item.lineTotal}
-          onChange={(e) => onChange('lineTotal', e.target.value)}
+          autoComplete="off"
+          placeholder={formatAmount(0, i18n.language)}
+          value={item.lineTotal.replace('.', decimalSeparator(i18n.language))}
+          onChange={(e) => {
+            const value = e.target.value.trim().replace(',', '.')
+
+            if (/^\d*(\.\d{0,2})?$/.test(value)) onChange('lineTotal', value)
+          }}
         />
       </div>
 

@@ -11,6 +11,42 @@ export function formatSigned(value: number, locale: string) {
     : formatCurrency(value, locale)
 }
 
+/** "0,00" / "0.00" */
+export function formatAmount(value: number, locale: string) {
+  return new Intl.NumberFormat(locale, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value)
+}
+
+/** "," / "." */
+export function decimalSeparator(locale: string) {
+  return (
+    new Intl.NumberFormat(locale)
+      .formatToParts(0.1)
+      .find((part) => part.type === 'decimal')?.value ?? '.'
+  )
+}
+
+const DATE_FORMAT = {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+} as const
+
+/** "2026-12-16" / "12/16/2026" */
+export function formatDate(date: Date, locale: string) {
+  return date.toLocaleDateString(locale, DATE_FORMAT)
+}
+
+export function formatDateTime(date: Date, locale: string) {
+  return date.toLocaleString(locale, {
+    ...DATE_FORMAT,
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
 /** "prieš 25 min." / "25 minutes ago", "vakar" / "yesterday" … */
 export function formatRelativeTime(iso: string, locale: string) {
   const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })

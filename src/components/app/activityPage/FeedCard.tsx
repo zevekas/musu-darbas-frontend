@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, Package, ShoppingCart } from 'lucide-react'
-import { formatCurrency } from '#/lib/format'
+import { formatCurrency, formatDateTime } from '#/lib/format'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { ActivityItem } from '#/hooks/use-room-activity'
 import type { ProductStatus } from '#/hooks/use-products'
@@ -12,16 +12,6 @@ type FeedCardProps = {
 
 export function FeedCard({ items, isPending }: FeedCardProps) {
   const { t, i18n } = useTranslation()
-
-  function formatDate(iso: string) {
-    return new Date(iso).toLocaleString(i18n.language, {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    })
-  }
 
   function formatStockValue(value: number | ProductStatus) {
     return typeof value === 'number'
@@ -91,7 +81,7 @@ export function FeedCard({ items, isPending }: FeedCardProps) {
                 )}
 
                 <p className="text-xs text-muted-foreground">
-                  {formatDate(item.createdAt)}
+                  {formatDateTime(new Date(item.createdAt), i18n.language)}
                 </p>
               </div>
             </li>

@@ -3,6 +3,7 @@ import { useAuth } from '@clerk/react'
 import { useUserData } from '#/hooks/use-user-data.ts'
 import { UserDataForm } from '#/components/app/UserDataForm.tsx'
 import { useState } from 'react'
+import { useMobileSidebar } from '#/hooks/use-mobile-sidebar'
 import { AppHeader } from '#/components/app/AppHeader'
 import AppSidebar from '#/components/app/AppSidebar'
 import { SidebarInset, SidebarProvider } from '#/components/ui/sidebar'
@@ -14,6 +15,7 @@ export const Route = createFileRoute('/app')({ component: AppLayout })
 function AppLayout() {
   const { isSignedIn, isLoaded } = useAuth()
   const { getUserData, saveUserData } = useUserData()
+  const mobileSidebar = useMobileSidebar()
   const [error, setError] = useState<string | null>(null)
 
   const { data, isPending, isError } = getUserData
@@ -50,7 +52,7 @@ function AppLayout() {
           <Footer />
         </>
       ) : (
-        <SidebarProvider>
+        <SidebarProvider {...mobileSidebar}>
           <AppSidebar />
           {/* min-w-0: let the content shrink next to the sidebar instead of overflowing (truncated text would otherwise set its min width) */}
           <SidebarInset className="min-h-svh min-w-0">
