@@ -8,6 +8,7 @@ import { useAuth } from '@clerk/react'
 import { useUserData } from '#/hooks/use-user-data.ts'
 import { UserDataForm } from '#/components/app/UserDataForm.tsx'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useMobileSidebar } from '#/hooks/use-mobile-sidebar'
 import { AppHeader } from '#/components/app/AppHeader'
 import AppSidebar from '#/components/app/AppSidebar'
@@ -20,6 +21,7 @@ import { Footer } from '#/components/Footer'
 export const Route = createFileRoute('/app')({ component: AppLayout })
 
 function AppLayout() {
+  const { t } = useTranslation()
   const { isSignedIn, isLoaded } = useAuth()
   const { getUserData, saveUserData } = useUserData()
   const pageId = useChildMatches({
@@ -38,9 +40,9 @@ function AppLayout() {
     <div className="flex flex-col justify-between min-h-screen w-full">
       {!data.username ? (
         <>
-          <Header />
+          <Header showDashboardLink={false} />
           <UserDataForm
-            mode="edit"
+            mode="onboarding"
             submitting={saveUserData.isPending}
             error={error}
             onSubmit={(values) => {
@@ -52,7 +54,7 @@ function AppLayout() {
                   room: values.roomNumber,
                 },
                 {
-                  onError: () => setError('Could not save'),
+                  onError: () => setError(t('auth.profile.edit.saveError')),
                 },
               )
             }}

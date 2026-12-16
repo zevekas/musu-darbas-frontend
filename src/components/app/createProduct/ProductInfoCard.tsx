@@ -7,6 +7,7 @@ import type { ProductType } from '#/hooks/use-products'
 type ProductInfoCardProps = {
   name: string
   onNameChange: (name: string) => void
+  isDuplicateName: boolean
   type: ProductType
   onTypeChange: (type: ProductType) => void
 }
@@ -27,6 +28,7 @@ const TYPE_OPTIONS = [
 export function ProductInfoCard({
   name,
   onNameChange,
+  isDuplicateName,
   type,
   onTypeChange,
 }: ProductInfoCardProps) {
@@ -47,7 +49,20 @@ export function ProductInfoCard({
             value={name}
             onChange={(e) => onNameChange(e.target.value)}
             required
+            aria-invalid={isDuplicateName}
+            aria-describedby={
+              isDuplicateName ? 'product-name-error' : undefined
+            }
           />
+          {isDuplicateName && (
+            <p
+              id="product-name-error"
+              role="alert"
+              className="text-xs text-destructive"
+            >
+              {t('createProduct.errors.duplicateName')}
+            </p>
+          )}
         </div>
 
         <fieldset>

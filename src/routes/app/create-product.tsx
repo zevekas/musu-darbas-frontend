@@ -3,7 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { useCreateProduct } from '#/hooks/use-products'
+import { useCreateProduct, useProducts } from '#/hooks/use-products'
 import { useCreateProductPage } from '#/hooks/app/use-create-product-page'
 import { ProductInfoCard } from '#/components/app/createProduct/ProductInfoCard'
 import { PhotoCard } from '#/components/app/createProduct/PhotoCard'
@@ -23,6 +23,7 @@ export const Route = createFileRoute('/app/create-product')({
 
 function CreateProduct() {
   const { t } = useTranslation()
+  const products = useProducts()
   const createProduct = useCreateProduct()
   const fromPurchase = Route.useSearch().from === 'purchase'
   const backTo = fromPurchase ? '/app/add-purchase' : '/app'
@@ -30,6 +31,7 @@ function CreateProduct() {
   const {
     name,
     setName,
+    isDuplicateName,
     type,
     setType,
     addToRoom,
@@ -44,7 +46,7 @@ function CreateProduct() {
     imageError,
     toRequest,
     reset,
-  } = useCreateProductPage()
+  } = useCreateProductPage(products.data)
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -81,6 +83,7 @@ function CreateProduct() {
       <ProductInfoCard
         name={name}
         onNameChange={setName}
+        isDuplicateName={isDuplicateName}
         type={type}
         onTypeChange={setType}
       />

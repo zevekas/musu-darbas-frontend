@@ -39,6 +39,7 @@ function AddPurchase() {
     totalAmount,
     isValid,
     toRequest,
+    keepDraft,
     reset,
   } = useAddPurchasePage(currentUser?.userId, products.data)
 
@@ -73,6 +74,7 @@ function AddPurchase() {
         onUpdateItem={updateItem}
         onAddItem={addItem}
         onRemoveItem={removeItem}
+        onCreateProduct={keepDraft}
       />
 
       <PurchaseDetailsCard

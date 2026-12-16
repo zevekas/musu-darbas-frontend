@@ -71,12 +71,6 @@ function UpdateStock() {
     }
   }
 
-  function handleCancel() {
-    form.reset()
-    updateAmount.reset()
-    updateStatus.reset()
-  }
-
   function handleSelectProduct(id: string) {
     // Radix Select fires onValueChange("") from its hidden native <select> when
     // the value is set from code (here: the ?product= preselect). No item has an
@@ -134,13 +128,8 @@ function UpdateStock() {
           )}
 
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleCancel}
-              disabled={isPending}
-            >
-              {t('updateStock.button.cancel')}
+            <Button variant="outline" asChild>
+              <Link to="/app">{t('updateStock.button.cancel')}</Link>
             </Button>
 
             <Button

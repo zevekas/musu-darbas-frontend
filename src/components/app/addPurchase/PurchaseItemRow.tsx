@@ -131,7 +131,8 @@ export function PurchaseItemRow({
           onChange={(e) => {
             const value = e.target.value.trim().replace(',', '.')
 
-            if (/^\d*(\.\d{0,2})?$/.test(value)) onChange('lineTotal', value)
+            if (/^\d{0,7}(\.\d{0,2})?$/.test(value))
+              onChange('lineTotal', value)
           }}
         />
       </div>

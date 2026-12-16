@@ -21,6 +21,8 @@ type PurchaseItemsCardProps = {
   onUpdateItem: (id: number, field: ItemField, value: string) => void
   onAddItem: () => void
   onRemoveItem: (id: number) => void
+  /** Called before leaving for the new product type page */
+  onCreateProduct: () => void
 }
 
 export function PurchaseItemsCard({
@@ -32,6 +34,7 @@ export function PurchaseItemsCard({
   onUpdateItem,
   onAddItem,
   onRemoveItem,
+  onCreateProduct,
 }: PurchaseItemsCardProps) {
   const { t, i18n } = useTranslation()
 
@@ -106,6 +109,7 @@ export function PurchaseItemsCard({
           <Link
             to="/app/create-product"
             search={{ from: 'purchase' }}
+            onClick={onCreateProduct}
             className="font-medium text-primary hover:underline"
           >
             {t('addPurchase.items.createProduct')}

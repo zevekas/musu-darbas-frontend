@@ -69,7 +69,7 @@ export function ActivityFeed({
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm">
+              <p className="text-sm break-words sm:truncate">
                 {item.kind === 'STOCK_UPDATE'
                   ? t('dashboard.activity.stockUpdated', {
                       user: item.username,

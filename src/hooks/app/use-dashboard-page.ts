@@ -11,6 +11,13 @@ const URGENCY: Record<StockLevel, number> = {
   IN_STOCK: 2,
 }
 
+/** Lowercase without diacritics, so "indu" also finds "Indų" */
+const searchable = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+
 export function useDashboardPage(products: RoomProduct[] = []) {
   const [query, setQuery] = useState('')
   const [showAll, setShowAll] = useState(false)
@@ -34,9 +41,9 @@ export function useDashboardPage(products: RoomProduct[] = []) {
   const visibleProducts = useMemo(() => {
     // Search covers ALL products, not only the top ones
     if (searching) {
-      const search = query.trim().toLowerCase()
+      const search = searchable(query.trim())
       return sortedProducts.filter((product) =>
-        product.name.toLowerCase().includes(search),
+        searchable(product.name).includes(search),
       )
     }
 
