@@ -117,7 +117,9 @@
   },
   "common": {
     "loading": "Loading...",
-    "error": "Error"
+    "error": "Error",
+    "loadFailed": "Couldn’t load the page.",
+    "retry": "Try again"
   },
   "createProduct": {
     "back": "Back to dashboard",
@@ -293,7 +295,6 @@
     },
     "list": {
       "title": "All events",
-      "loading": "Loading...",
       "empty": "No activity yet."
     },
     "kind": {

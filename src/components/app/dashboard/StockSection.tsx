@@ -43,9 +43,11 @@ export function StockSection({
           <h2 id="stock-title" className="text-lg font-semibold">
             {t('dashboard.stock.title')}
           </h2>
-          <span className="text-sm text-muted-foreground">
-            {t('dashboard.stock.itemCount', { count: totalCount })}
-          </span>
+          {!productsLoading && !productsError && (
+            <span className="text-sm text-muted-foreground">
+              {t('dashboard.stock.itemCount', { count: totalCount })}
+            </span>
+          )}
         </div>
 
         {runningOutCount > 0 && (
@@ -89,7 +91,7 @@ export function StockSection({
       <div className="mt-4 grid grid-cols-1 gap-2 sm:mt-5 sm:grid-cols-[repeat(auto-fill,minmax(min(14rem,100%),1fr))] sm:gap-4">
         {productsLoading &&
           Array.from({ length: TOP_PRODUCTS_COUNT }, (_, i) => (
-            <Skeleton key={i} className="h-16 sm:h-44" />
+            <Skeleton key={i} className="h-17 sm:h-41" />
           ))}
 
         {products.map((product) => (

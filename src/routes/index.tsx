@@ -25,7 +25,7 @@ function Home() {
               {t('home.description')}
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-5">
+            <div className="mt-10 flex min-h-9 flex-wrap gap-5">
               {isLoaded &&
                 (isSignedIn ? (
                   <Button asChild size="lg" className="min-w-36">
@@ -53,9 +53,11 @@ function Home() {
             <img
               src={
                 i18n.resolvedLanguage?.startsWith('en')
-                  ? '/atsargu-pavyzdys-en.png'
-                  : '/atsargu-pavyzdys.png'
+                  ? '/atsargu-pavyzdys-en.webp'
+                  : '/atsargu-pavyzdys.webp'
               }
+              width={1568}
+              height={1003}
               alt={t('home.demo.alt')}
               className="w-full max-w-lg h-auto"
             />

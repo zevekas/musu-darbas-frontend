@@ -3,6 +3,7 @@ import { createRouter, RouterProvider } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
 import './i18n'
 import { Suspense } from 'react'
+import { PageLoader } from './components/PageLoader'
 
 const router = createRouter({
   routeTree,
@@ -21,7 +22,7 @@ const rootElement = document.getElementById('app')!
 if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
   root.render(
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageLoader />}>
       <RouterProvider router={router} />
     </Suspense>,
   )

@@ -41,7 +41,7 @@ export function ActivityFeed({
       <Card className="mt-4 gap-0 divide-y p-0">
         {activityLoading &&
           Array.from({ length: 3 }, (_, i) => (
-            <Skeleton key={i} className="m-4 h-12" />
+            <Skeleton key={i} className="m-4 h-10" />
           ))}
         {activityError && (
           <p role="alert" className="p-5 text-sm text-destructive">

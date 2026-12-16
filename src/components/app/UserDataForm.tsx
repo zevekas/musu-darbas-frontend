@@ -18,6 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { Skeleton } from '@/components/ui/skeleton'
 import { useDorms } from '#/hooks/use-dorms.ts'
 import { useUserData } from '#/hooks/use-user-data.ts'
 import { useTranslation } from 'react-i18next'
@@ -50,12 +51,17 @@ const LABELS = {
 } as const
 
 export function EditUserDataForm(props: EditUserDataFormProps) {
-  const { t } = useTranslation()
   const { getUserData } = useUserData()
   const { data: dorms, isLoading: dormsLoading } = useDorms()
   const { data: user, isLoading: userLoading } = getUserData
 
-  if (userLoading || dormsLoading) return <div>{t('common.loading')}</div>
+  if (userLoading || dormsLoading) {
+    return (
+      <div className="flex justify-center p-4">
+        <Skeleton className="h-90 w-full max-w-md" />
+      </div>
+    )
+  }
 
   // useUserData returns the dorm address, the form works with the dorm id
   const dormId = dorms?.dorms.find((d) => d.address === user?.dorm)?.id

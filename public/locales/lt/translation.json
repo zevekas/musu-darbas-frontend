@@ -117,7 +117,9 @@
   },
   "common": {
     "loading": "Kraunama...",
-    "error": "Klaida"
+    "error": "Klaida",
+    "loadFailed": "Nepavyko įkelti puslapio.",
+    "retry": "Bandyti dar kartą"
   },
   "createProduct": {
     "back": "Grįžti į apžvalgą",
@@ -299,7 +301,6 @@
     },
     "list": {
       "title": "Visi įvykiai",
-      "loading": "Kraunama...",
       "empty": "Veiklos dar nėra."
     },
     "kind": {
