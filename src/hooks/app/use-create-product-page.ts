@@ -19,6 +19,7 @@ export function useCreateProductPage(products: Product[] = []) {
   const [addToRoom, setAddToRoom] = useState(false)
   const [quantity, setQuantity] = useState('1')
   const [status, setStatus] = useState<ProductStatus>('FULL')
+  const [price, setPrice] = useState('')
   const [image, setImageState] = useState<File | null>(null)
   const [imageError, setImageError] = useState<ImageValidationError | null>(
     null,
@@ -29,6 +30,8 @@ export function useCreateProductPage(products: Product[] = []) {
     Number(quantity) <= MAX_QUANTITY &&
     Number.isInteger(Number(quantity))
 
+  const priceValid = price === '' || Number(price) >= 0
+
   const isDuplicateName = products.some(
     (product) => comparableName(product.name) === comparableName(name),
   )
@@ -36,7 +39,7 @@ export function useCreateProductPage(products: Product[] = []) {
   const isValid =
     name.trim() !== '' &&
     !isDuplicateName &&
-    (!addToRoom || type === 'STATUS' || quantityValid)
+    (!addToRoom || ((type === 'STATUS' || quantityValid) && priceValid))
 
   function toRequest(): CreateProductInput {
     return {
@@ -44,6 +47,10 @@ export function useCreateProductPage(products: Product[] = []) {
       type,
       amount: addToRoom && type === 'QUANTITY' ? Number(quantity) : null,
       status: addToRoom && type === 'STATUS' ? status : null,
+      price:
+        addToRoom && price !== ''
+          ? Math.round(Number(price) * 100) / 100
+          : null,
       image,
     }
   }
@@ -54,6 +61,7 @@ export function useCreateProductPage(products: Product[] = []) {
     setAddToRoom(false)
     setQuantity('1')
     setStatus('FULL')
+    setPrice('')
     setImageState(null)
     setImageError(null)
   }
@@ -81,6 +89,8 @@ export function useCreateProductPage(products: Product[] = []) {
     setQuantity,
     status,
     setStatus,
+    price,
+    setPrice,
     image,
     setImage,
     isValid,

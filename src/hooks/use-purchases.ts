@@ -1,5 +1,5 @@
+import { useApi } from '@/api/api-provider.tsx'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { mockMonthExpense, mockRoomProducts } from './mock-data-TEMP'
 
 export const ROOM_EXPENSES_KEY = 'room_expenses' as const
 
@@ -33,45 +33,24 @@ export type RoomExpenses = {
   perPerson: number
 }
 
-// TODO: add backend integration
 export function useRoomExpenses() {
+  const api = useApi()
   return useQuery({
     queryKey: [ROOM_EXPENSES_KEY],
-    queryFn: async (): Promise<RoomExpenses> => {
-      // TODO backend: return api.get('/app/room/expenses/current-month').json<RoomExpenses>()
-      return mockMonthExpense
-    },
+    queryFn: () =>
+      api.get('/app/room/expenses/current-month').json<RoomExpenses>(),
   })
 }
 
 export function useCreatePurchase() {
+  const api = useApi()
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: async (request: CreatePurchaseRequest) => {
-      // TODO backend: return api.post('/app/purchases', { json: request })
-      // Mock of what the backend should do to the room's stock:
-      for (const item of request.items) {
-        const index = mockRoomProducts.findIndex(
-          (p) => p.productId === item.productId,
-        )
-        if (index === -1) continue
-        const product = mockRoomProducts[index]
-
-        mockRoomProducts[index] =
-          product.type === 'STATUS'
-            ? {
-                ...product,
-                status: 'FULL',
-                updatedAt: new Date().toISOString(),
-              }
-            : {
-                ...product,
-                amount: (product.amount ?? 0) + (item.quantity ?? 0),
-                updatedAt: new Date().toISOString(),
-              }
-      }
-    },
+    mutationFn: (request: CreatePurchaseRequest) =>
+      api
+        .post('/app/purchases', { json: request })
+        .json<CreatePurchaseResponse>(),
 
     onSuccess: () => {
       void queryClient.invalidateQueries() // refetch everything as modifies almost everything

@@ -9,6 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { decimalSeparator, formatAmount } from '#/lib/format'
 import { PRODUCT_STATUSES } from '#/hooks/use-products'
 import type { ProductStatus, ProductType } from '#/hooks/use-products'
 
@@ -20,6 +21,8 @@ type AddToRoomCardProps = {
   onQuantityChange: (value: string) => void
   status: ProductStatus
   onStatusChange: (value: ProductStatus) => void
+  price: string
+  onPriceChange: (value: string) => void
 }
 
 export function AddToRoomCard({
@@ -30,8 +33,10 @@ export function AddToRoomCard({
   onQuantityChange,
   status,
   onStatusChange,
+  price,
+  onPriceChange,
 }: AddToRoomCardProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   return (
     <Card className="bg-transparent py-0 ring-0 sm:bg-card sm:py-(--card-spacing) sm:ring-1">
@@ -93,6 +98,28 @@ export function AddToRoomCard({
             <p className="text-xs text-muted-foreground">
               {t('createProduct.room.hint')}
             </p>
+
+            <div className="space-y-2 pt-2">
+              <Label htmlFor="product-price">
+                {t('createProduct.room.price')}
+              </Label>
+              <Input
+                id="product-price"
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                placeholder={formatAmount(0, i18n.language)}
+                value={price.replace('.', decimalSeparator(i18n.language))}
+                onChange={(e) => {
+                  const value = e.target.value.trim().replace(',', '.')
+
+                  if (/^\d{0,7}(\.\d{0,2})?$/.test(value)) onPriceChange(value)
+                }}
+              />
+              <p className="text-xs text-muted-foreground">
+                {t('createProduct.room.priceHint')}
+              </p>
+            </div>
           </div>
         )}
       </CardContent>

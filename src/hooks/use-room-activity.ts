@@ -1,6 +1,6 @@
+import { useApi } from '@/api/api-provider.tsx'
 import { useQuery } from '@tanstack/react-query'
 import type { ProductStatus } from './use-products'
-import { mockRoomActivityList } from './mock-data-TEMP'
 
 export const ROOM_ACTIVITY_KEY = 'room_activity' as const
 
@@ -28,15 +28,15 @@ type UseRoomActivityOptions = {
   limit?: number
 }
 
-// TODO: add backend integration
 export function useRoomActivity({ limit }: UseRoomActivityOptions = {}) {
+  const api = useApi()
   return useQuery({
     queryKey: [ROOM_ACTIVITY_KEY, { limit }],
-    queryFn: async (): Promise<ActivityItem[]> => {
-      // TODO backend:
-      // return api.get('/app/room/activity', { searchParams: limit ? { limit } : {} }).json<ActivityItem[]>()
-      const items = [...mockRoomActivityList]
-      return limit ? items.slice(0, limit) : items
-    },
+    queryFn: () =>
+      api
+        .get('/app/room/activity', {
+          searchParams: limit ? { limit } : {},
+        })
+        .json<ActivityItem[]>(),
   })
 }
