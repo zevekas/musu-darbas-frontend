@@ -4,9 +4,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 export const USER_DATA_KEY = 'user_data' as const
 
 export type UserDataResponse = {
-  username: string | undefined
-  dorm: string | undefined
-  room: string | undefined
+  username: string | null
+  dorm: string | null
+  room: string | null
 }
 
 export type UserDataRequest = {

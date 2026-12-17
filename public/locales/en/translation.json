@@ -154,7 +154,9 @@
       "addToRoom": "Add item to room",
       "quantity": "Quantity",
       "status": "Status",
-      "hint": "Countable products use a quantity, uncountable ones a status (e.g. Full or Empty)."
+      "hint": "Countable products use a quantity, uncountable ones a status (e.g. Full or Empty).",
+      "price": "Paid (€, optional)",
+      "priceHint": "What you paid. It is split equally among your roommates. Leave empty if nobody paid."
     },
     "statusOptions": {
       "FULL": "Full",

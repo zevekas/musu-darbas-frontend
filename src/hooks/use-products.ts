@@ -1,6 +1,6 @@
+import { useApi } from '@/api/api-provider.tsx'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ROOM_PRODUCTS_KEY } from './use-room-products'
-import { mockProducts } from './mock-data-TEMP'
 import { uploadImage } from './use-upload-image'
 
 export const PRODUCTS_KEY = 'products' as const
@@ -27,25 +27,23 @@ export type CreateProductRequest = {
   amount: number | null
   status: ProductStatus | null
   imageUrl: string | null
+  price: number | null
 }
 
 export type CreateProductInput = Omit<CreateProductRequest, 'imageUrl'> & {
   image: File | null
 }
 
-// TODO: add backend integration
 export function useProducts() {
+  const api = useApi()
   return useQuery({
     queryKey: [PRODUCTS_KEY],
-    queryFn: async (): Promise<Product[]> => {
-      // TODO backend: return api.get('/app/products').json<Product[]>()
-      return [...mockProducts]
-    },
+    queryFn: () => api.get('/app/products').json<Product[]>(),
   })
 }
 
-// TODO: add backend integration
 export function useCreateProduct() {
+  const api = useApi()
   const queryClient = useQueryClient()
 
   return useMutation({
@@ -58,16 +56,10 @@ export function useCreateProduct() {
         amount: input.amount,
         status: input.status,
         imageUrl,
+        price: input.price,
       }
 
-      // TODO backend: return api.post('/app/products', { json: request }).json<Product>()
-      const created: Product = {
-        id: crypto.randomUUID(),
-        name: request.name,
-        type: request.type,
-      }
-      mockProducts.push(created)
-      return created
+      return api.post('/app/products', { json: request }).json<Product>()
     },
 
     onSuccess: () => {

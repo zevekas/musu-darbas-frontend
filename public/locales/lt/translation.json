@@ -154,7 +154,9 @@
       "addToRoom": "Pridėti prekę į kambarį",
       "quantity": "Kiekis",
       "status": "Būsena",
-      "hint": "Skaičiuojamai prekei – kiekis. Neskaičiuojamai – būsena (pvz., „Pilna“ arba „Tuščia“)."
+      "hint": "Skaičiuojamai prekei – kiekis. Neskaičiuojamai – būsena (pvz., „Pilna“ arba „Tuščia“).",
+      "price": "Sumokėta (€, neprivaloma)",
+      "priceHint": "Kiek sumokėjote. Suma po lygiai padalinama kambario draugams. Palikite tuščią, jei niekas nemokėjo."
     },
     "statusOptions": {
       "FULL": "Pilna",

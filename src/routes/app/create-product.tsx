@@ -40,6 +40,8 @@ function CreateProduct() {
     setQuantity,
     status,
     setStatus,
+    price,
+    setPrice,
     image,
     setImage,
     isValid,
@@ -98,6 +100,8 @@ function CreateProduct() {
         onQuantityChange={setQuantity}
         status={status}
         onStatusChange={setStatus}
+        price={price}
+        onPriceChange={setPrice}
       />
 
       {/* Result messages */}

@@ -1,6 +1,7 @@
+import { useApi } from '@/api/api-provider.tsx'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { ProductStatus, ProductType } from './use-products'
-import { mockRoomProducts } from './mock-data-TEMP'
+import { ROOM_ACTIVITY_KEY } from './use-room-activity'
 
 export const ROOM_PRODUCTS_KEY = 'room_products' as const
 export const MAX_QUANTITY = 2_147_483_647
@@ -31,91 +32,44 @@ export type UpdateRoomStatusRequest = {
   reason?: string
 }
 
-// TODO: add backend integration
 export function useRoomProducts() {
+  const api = useApi()
   return useQuery({
     queryKey: [ROOM_PRODUCTS_KEY],
-    queryFn: async (): Promise<RoomProduct[]> => {
-      // TODO backend: return api.get('/app/room/products').json<RoomProduct[]>()
-      return [...mockRoomProducts]
-    },
+    queryFn: () => api.get('/app/room/products').json<RoomProduct[]>(),
   })
 }
 
 export function useUpdateRoomAmount() {
+  const api = useApi()
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: async (
-      request: UpdateRoomAmountRequest,
-    ): Promise<RoomProduct> => {
-      const product = mockRoomProducts.find(
-        (p) => p.id === request.roomProductId,
-      )
-
-      if (!product || product.type !== 'QUANTITY') {
-        throw new Error('Invalid room product')
-      }
-
-      if (
-        !Number.isInteger(request.amount) ||
-        request.amount < 0 ||
-        request.amount > MAX_QUANTITY
-      ) {
-        throw new Error('Invalid quantity')
-      }
-
-      const updatedProduct: RoomProduct = {
-        ...product,
-        amount: request.amount,
-        updatedAt: new Date().toISOString(),
-      }
-
-      const index = mockRoomProducts.indexOf(product)
-      mockRoomProducts[index] = updatedProduct
-
-      return updatedProduct
-    },
+    mutationFn: ({ roomProductId, ...body }: UpdateRoomAmountRequest) =>
+      api
+        .patch(`/app/room/products/${roomProductId}/amount`, { json: body })
+        .json<RoomProduct>(),
 
     onSuccess: () => {
-      void queryClient.invalidateQueries({
-        queryKey: [ROOM_PRODUCTS_KEY],
-      })
+      void queryClient.invalidateQueries({ queryKey: [ROOM_PRODUCTS_KEY] })
+      void queryClient.invalidateQueries({ queryKey: [ROOM_ACTIVITY_KEY] })
     },
   })
 }
 
 export function useUpdateRoomStatus() {
+  const api = useApi()
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: async (
-      request: UpdateRoomStatusRequest,
-    ): Promise<RoomProduct> => {
-      const product = mockRoomProducts.find(
-        (p) => p.id === request.roomProductId,
-      )
-
-      if (!product || product.type !== 'STATUS') {
-        throw new Error('Invalid room product')
-      }
-
-      const updatedProduct: RoomProduct = {
-        ...product,
-        status: request.status,
-        updatedAt: new Date().toISOString(),
-      }
-
-      const index = mockRoomProducts.indexOf(product)
-      mockRoomProducts[index] = updatedProduct
-
-      return updatedProduct
-    },
+    mutationFn: ({ roomProductId, ...body }: UpdateRoomStatusRequest) =>
+      api
+        .patch(`/app/room/products/${roomProductId}/status`, { json: body })
+        .json<RoomProduct>(),
 
     onSuccess: () => {
-      void queryClient.invalidateQueries({
-        queryKey: [ROOM_PRODUCTS_KEY],
-      })
+      void queryClient.invalidateQueries({ queryKey: [ROOM_PRODUCTS_KEY] })
+      void queryClient.invalidateQueries({ queryKey: [ROOM_ACTIVITY_KEY] })
     },
   })
 }
